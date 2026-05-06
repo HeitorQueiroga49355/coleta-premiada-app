@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coleta Premiada — Wireframe do App de Coleta</title>
+
+  <!-- Google Fonts: Atkinson Hyperlegible (alta legibilidade) + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Wireframe styles (Coleta Premiada — sketchy / lo-fi) -->
+  <style>
+/* ─────────────────────────────────────────────────────────────
+   Coleta Premiada — Wireframe styles (sketchy / lo-fi)
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --ink:        #1a1a1a;
+  --ink-2:      #3d3d3d;
+  --ink-3:      #6b6b6b;
+  --ink-soft:   #9a9a9a;
+  --paper:      #fbfaf6;
+  --paper-2:    #f1efe7;
+  --rule:       #1a1a1a;
+  --hair:       rgba(26,26,26,0.35);
+  --hair-2:     rgba(26,26,26,0.18);
+
+  /* single accent: leaf-green (sustentável + utilitário) */
+  --accent:     oklch(0.62 0.14 145);
+  --accent-soft:oklch(0.92 0.06 145);
+  --accent-ink: oklch(0.30 0.10 145);
+
+  /* alerts */
+  --warn:       oklch(0.62 0.18 35);
+  --warn-soft:  oklch(0.93 0.06 35);
+
+  /* Type system — simple & legible for low-literacy users.
+     Atkinson Hyperlegible: designed by Braille Institute for max readability. */
+  --hand:  'Atkinson Hyperlegible', 'Inter', system-ui, sans-serif;
+  --body:  'Atkinson Hyperlegible', 'Inter', system-ui, sans-serif;
+  --mono:  'Atkinson Hyperlegible', 'Inter', system-ui, sans-serif;
+}
+
+/* dark variant — applied via .wf-dark on root */
+.wf-dark {
+  --ink:        #f1efe7;
+  --ink-2:      #d6d4cc;
+  --ink-3:      #a3a19a;
+  --ink-soft:   #6f6d66;
+  --paper:      #1c1b18;
+  --paper-2:    #26241f;
+  --rule:       #f1efe7;
+  --hair:       rgba(241,239,231,0.35);
+  --hair-2:     rgba(241,239,231,0.16);
+  --accent:     oklch(0.72 0.14 145);
+  --accent-soft:oklch(0.30 0.07 145);
+  --accent-ink: oklch(0.92 0.06 145);
+  --warn:       oklch(0.72 0.18 35);
+  --warn-soft:  oklch(0.30 0.08 35);
+}
+
+/* ── Screen container (replaces device chrome inside artboard) ── */
+.wf-screen {
+  width: 360px;
+  height: 740px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  border-radius: 28px;
+  border: 2.5px solid var(--rule);
+  box-shadow:
+    0 1px 0 var(--rule),
+    0 18px 36px rgba(0,0,0,0.10);
+}
+
+/* status bar — sketchy mock */
+.wf-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 18px 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-2);
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+.wf-status .icons { display: flex; gap: 6px; }
+.wf-status .ic { width: 12px; height: 8px; border: 1.2px solid currentColor; border-radius: 2px; }
+.wf-status .ic.bat { width: 18px; }
+.wf-status .ic.bat::after { content: ''; display: block; width: 60%; height: 100%; background: currentColor; }
+.wf-status .ic.wifi { border: none; }
+.wf-status .ic.wifi::before { content: '⌃⌃'; font-size: 9px; letter-spacing: -2px; }
+
+/* App bar */
+.wf-appbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 12px;
+  border-bottom: 1.5px solid var(--rule);
+  flex-shrink: 0;
+  background: var(--paper);
+}
+.wf-appbar .back {
+  width: 28px; height: 28px;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--hand);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.wf-appbar h1 {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 22px;
+  margin: 0;
+  flex: 1;
+  letter-spacing: -0.2px;
+}
+.wf-appbar .sub {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.wf-appbar .spacer { flex: 1; }
+
+/* Body */
+.wf-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.wf-body.tight { gap: 10px; }
+.wf-body.compact { padding: 12px; }
+
+/* Bottom dock */
+.wf-dock {
+  flex-shrink: 0;
+  border-top: 1.5px solid var(--rule);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Bottom nav */
+.wf-bottomnav {
+  display: flex;
+  border-top: 1.5px solid var(--rule);
+  background: var(--paper);
+  padding: 6px 4px 8px;
+  flex-shrink: 0;
+}
+.wf-bottomnav .nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 4px 0;
+}
+.wf-bottomnav .nav-item.active { color: var(--accent-ink); }
+.wf-bottomnav .nav-item.active .icon { background: var(--accent-soft); }
+.wf-bottomnav .icon {
+  width: 28px; height: 24px;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-family: var(--hand);
+  font-size: 14px;
+}
+
+/* ── Components ── */
+
+/* Card / box */
+.wf-card {
+  border: 1.8px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--paper);
+  position: relative;
+}
+.wf-card.soft { background: var(--paper-2); }
+.wf-card.accent { background: var(--accent-soft); border-color: var(--accent-ink); }
+
+.wf-card .label {
+  font-family: var(--body);
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.wf-card .value {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.wf-card .value .unit {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-3);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+/* Buttons */
+.wf-btn {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 2px solid var(--rule);
+  min-height: 52px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.wf-btn.primary { background: var(--accent); color: #0e1f14; border-color: var(--rule); }
+.wf-btn.ghost { background: transparent; }
+.wf-btn.danger { background: var(--warn-soft); }
+.wf-btn.full { width: 100%; }
+.wf-btn .key {
+  font-family: var(--mono);
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* Input mock */
+.wf-input {
+  border: 1.8px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px 14px;
+  background: var(--paper);
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink-2);
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wf-input.focus { border-width: 2.5px; box-shadow: 0 0 0 3px var(--accent-soft); }
+.wf-input .ph { color: var(--ink-soft); }
+.wf-input .caret {
+  width: 1.5px; height: 16px; background: currentColor;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.wf-field {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.wf-field > .lbl {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Chip */
+.wf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--paper);
+  white-space: nowrap;
+}
+.wf-chip.on { background: var(--accent); color: #0e1f14; }
+.wf-chip.warn { background: var(--warn-soft); }
+.wf-chip.dot::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+}
+
+/* List item */
+.wf-list { display: flex; flex-direction: column; }
+.wf-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px dashed var(--hair);
+}
+.wf-list-item:last-child { border-bottom: none; }
+.wf-list-item .num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.8px solid var(--rule);
+  display: grid; place-items: center;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.wf-list-item .num.done { background: var(--accent); color: #0e1f14; }
+.wf-list-item .num.next { background: var(--paper); border-style: solid; }
+.wf-list-item .num.skip { color: var(--ink-soft); border-style: dashed; }
+.wf-list-item .body { flex: 1; min-width: 0; }
+.wf-list-item .title {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.wf-list-item .meta {
+  font-family: var(--body);
+  font-size: 13px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.wf-list-item .arrow {
+  font-family: var(--hand);
+  font-size: 18px;
+  color: var(--ink-3);
+}
+
+/* Placeholder shape */
+.wf-ph {
+  border: 1.5px dashed var(--hair);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 8px,
+      var(--hair-2) 8px 9px
+    );
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* Section header */
+.wf-h {
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin: 4px 0 -2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wf-h .rule { flex: 1; height: 1px; background: var(--hair); }
+
+/* Big number / weight readout */
+.wf-readout {
+  font-family: var(--hand);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: -1px;
+}
+.wf-readout .num { font-size: 72px; line-height: 1; letter-spacing: -2px; }
+.wf-readout .un  { font-family: var(--mono); font-size: 16px; color: var(--ink-3); margin-left: 6px; font-weight: 600; }
+
+/* Banner */
+.wf-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--rule);
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--warn-soft);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.wf-banner.ok { background: var(--accent-soft); }
+.wf-banner .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+/* Step indicator */
+.wf-steps {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--ink-3);
+}
+.wf-steps .step {
+  flex: 1; height: 4px;
+  background: var(--hair-2);
+  border-radius: 2px;
+}
+.wf-steps .step.on { background: var(--accent-ink); }
+
+/* Number pad */
+.wf-numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.wf-numpad .k {
+  border: 1.8px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 0;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 26px;
+  text-align: center;
+  background: var(--paper);
+  min-height: 56px;
+}
+.wf-numpad .k.k-fn {
+  background: var(--paper-2);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* Annotation note (drawn on the canvas, outside screen) */
+.wf-note {
+  position: absolute;
+  font-family: var(--hand);
+  font-size: 13px;
+  color: var(--ink-2);
+  max-width: 180px;
+  line-height: 1.25;
+}
+.wf-note .arrow {
+  font-family: var(--hand);
+  font-size: 22px;
+}
+
+/* Camera preview mock */
+.wf-camera {
+  flex: 1;
+  background: #1f1d18;
+  color: #f1efe7;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.wf-camera .frame {
+  position: absolute;
+  inset: 60px 32px;
+  border: 2px dashed rgba(255,255,255,0.5);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.wf-camera .corner { position: absolute; width: 22px; height: 22px; border: 2.5px solid var(--accent); }
+.wf-camera .corner.tl { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 6px 0 0 0; }
+.wf-camera .corner.tr { top: -2px; right: -2px; border-left: none; border-bottom: none; border-radius: 0 6px 0 0; }
+.wf-camera .corner.bl { bottom: -2px; left: -2px; border-right: none; border-top: none; border-radius: 0 0 0 6px; }
+.wf-camera .corner.br { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 6px 0; }
+
+/* Toggle */
+.wf-toggle {
+  width: 38px; height: 22px;
+  border: 1.8px solid var(--rule);
+  border-radius: 999px;
+  position: relative;
+  background: var(--paper);
+  flex-shrink: 0;
+}
+.wf-toggle::after {
+  content: ''; position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: left .15s;
+}
+.wf-toggle.on { background: var(--accent); }
+.wf-toggle.on::after { left: 18px; }
+
+/* Material swatches */
+.wf-mat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.8px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.wf-mat.sel { background: var(--accent-soft); border-width: 2.5px; }
+.wf-mat .swatch {
+  width: 22px; height: 22px;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.wf-mat .name {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 17px;
+  flex: 1;
+}
+.wf-mat .factor {
+  font-family: var(--body);
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.wf-mat .check {
+  width: 18px; height: 18px;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--hand);
+  font-size: 12px;
+}
+.wf-mat.sel .check { background: var(--accent); border-color: var(--rule); }
+
+/* swatch colors (dim & low-fi, not material brand) */
+.sw-papel    { background: #e9e3d0; }
+.sw-plastico { background: #cfd9e4; }
+.sw-vidro    { background: #cfe1d7; }
+.sw-metal    { background: #d8d6d0; }
+.sw-organico { background: #d9d0bd; }
+
+/* Sync indicator */
+.wf-sync {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.wf-sync .badge {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--warn);
+  color: white;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* Variant label (inside artboard, top-left annotation) */
+.wf-vlabel {
+  position: absolute;
+  top: -28px; left: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-3);
+}
+
+/* divider line */
+.wf-hr { border: none; border-top: 1px dashed var(--hair); margin: 4px 0; }
+
+/* row util */
+.row { display: flex; gap: 8px; align-items: center; }
+.row.between { justify-content: space-between; }
+.row.wrap { flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.col.tight { gap: 4px; }
+.flex1 { flex: 1; }
+.muted { color: var(--ink-3); }
+.mono { font-family: var(--mono); }
+.hand { font-family: var(--hand); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; font-family: var(--body); font-weight: 500; }
+.center { text-align: center; }
+.bold { font-weight: 700; }
+.upper { font-weight: 700; }
+
+/* Canvas-level chrome */
+body { margin: 0; }
+
+/* annotation text on canvas */
+.canvas-hint {
+  font-family: var(--hand);
+  color: #555;
+  font-size: 14px;
+}
+  </style>
+</head>
+<body style="background:#ece8de;">
+  <div id="root"></div>
+
+  <!-- React 18 + Babel standalone (CDN) -->
+  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <!-- PRIMITIVAS / DESIGN CANVAS                                     -->
+  <!-- 01-prims: DesignCanvas (wrapper estilo Figma com sections)     -->
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <script type="text/babel" data-presets="react">
+// DesignCanvas.jsx — Figma-ish design canvas wrapper
+// Warm gray grid bg + Sections + Artboards + PostIt notes.
+// Artboards are reorderable (grip-drag), labels/titles are inline-editable,
+// and any artboard can be opened in a fullscreen focus overlay (←/→/Esc).
+// State persists to a .design-canvas.state.json sidecar via the host
+// bridge. No assets, no deps.
+//
+// Usage:
+//   <DesignCanvas>
+//     <DCSection id="onboarding" title="Onboarding" subtitle="First-run variants">
+//       <DCArtboard id="a" label="A · Dusk" width={260} height={480}>…</DCArtboard>
+//       <DCArtboard id="b" label="B · Minimal" width={260} height={480}>…</DCArtboard>
+//     </DCSection>
+//   </DesignCanvas>
+
+const DC = {
+  bg: '#f0eee9',
+  grid: 'rgba(0,0,0,0.06)',
+  label: 'rgba(60,50,40,0.7)',
+  title: 'rgba(40,30,20,0.85)',
+  subtitle: 'rgba(60,50,40,0.6)',
+  postitBg: '#fef4a8',
+  postitText: '#5a4a2a',
+  font: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+};
+
+// One-time CSS injection (classes are dc-prefixed so they don't collide with
+// the hosted design's own styles).
+if (typeof document !== 'undefined' && !document.getElementById('dc-styles')) {
+  const s = document.createElement('style');
+  s.id = 'dc-styles';
+  s.textContent = [
+    '.dc-editable{cursor:text;outline:none;white-space:nowrap;border-radius:3px;padding:0 2px;margin:0 -2px}',
+    '.dc-editable:focus{background:#fff;box-shadow:0 0 0 1.5px #c96442}',
+    '[data-dc-slot]{transition:transform .18s cubic-bezier(.2,.7,.3,1)}',
+    '[data-dc-slot].dc-dragging{transition:none;z-index:10;pointer-events:none}',
+    '[data-dc-slot].dc-dragging .dc-card{box-shadow:0 12px 40px rgba(0,0,0,.25),0 0 0 2px #c96442;transform:scale(1.02)}',
+    '.dc-card{transition:box-shadow .15s,transform .15s}',
+    '.dc-card *{scrollbar-width:none}',
+    '.dc-card *::-webkit-scrollbar{display:none}',
+    '.dc-labelrow{display:flex;align-items:center;gap:4px;height:24px}',
+    '.dc-grip{cursor:grab;display:flex;align-items:center;padding:5px 4px;border-radius:4px;transition:background .12s}',
+    '.dc-grip:hover{background:rgba(0,0,0,.08)}',
+    '.dc-grip:active{cursor:grabbing}',
+    '.dc-labeltext{cursor:pointer;border-radius:4px;padding:3px 6px;display:flex;align-items:center;transition:background .12s}',
+    '.dc-labeltext:hover{background:rgba(0,0,0,.05)}',
+    '.dc-expand{position:absolute;bottom:100%;right:0;margin-bottom:5px;z-index:2;opacity:0;transition:opacity .12s,background .12s;',
+    '  width:22px;height:22px;border-radius:5px;border:none;cursor:pointer;padding:0;',
+    '  background:transparent;color:rgba(60,50,40,.7);display:flex;align-items:center;justify-content:center}',
+    '.dc-expand:hover{background:rgba(0,0,0,.06);color:#2a251f}',
+    '[data-dc-slot]:hover .dc-expand{opacity:1}',
+  ].join('\n');
+  document.head.appendChild(s);
+}
+
+const DCCtx = React.createContext(null);
+
+// ─────────────────────────────────────────────────────────────
+// DesignCanvas — stateful wrapper around the pan/zoom viewport.
+// Owns runtime state (per-section order, renamed titles/labels, focused
+// artboard). Order/titles/labels persist to a .design-canvas.state.json
+// sidecar next to the HTML. Reads go via plain fetch() so the saved
+// arrangement is visible anywhere the HTML + sidecar are served together
+// (omelette preview, direct link, downloaded zip). Writes go through the
+// host's window.omelette bridge — editing requires the omelette runtime.
+// Focus is ephemeral.
+// ─────────────────────────────────────────────────────────────
+const DC_STATE_FILE = '.design-canvas.state.json';
+
+function DesignCanvas({ children, minScale, maxScale, style }) {
+  const [state, setState] = React.useState({ sections: {}, focus: null });
+  // Hold rendering until the sidecar read settles so the saved order/titles
+  // appear on first paint (no source-order flash). didRead gates writes until
+  // the read settles so the empty initial state can't clobber a slow read;
+  // skipNextWrite suppresses the one echo-write that would otherwise follow
+  // hydration.
+  const [ready, setReady] = React.useState(false);
+  const didRead = React.useRef(false);
+  const skipNextWrite = React.useRef(false);
+
+  React.useEffect(() => {
+    let off = false;
+    fetch('./' + DC_STATE_FILE)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((saved) => {
+        if (off || !saved || !saved.sections) return;
+        skipNextWrite.current = true;
+        setState((s) => ({ ...s, sections: saved.sections }));
+      })
+      .catch(() => {})
+      .finally(() => { didRead.current = true; if (!off) setReady(true); });
+    const t = setTimeout(() => { if (!off) setReady(true); }, 150);
+    return () => { off = true; clearTimeout(t); };
+  }, []);
+
+  React.useEffect(() => {
+    if (!didRead.current) return;
+    if (skipNextWrite.current) { skipNextWrite.current = false; return; }
+    const t = setTimeout(() => {
+      window.omelette?.writeFile(DC_STATE_FILE, JSON.stringify({ sections: state.sections })).catch(() => {});
+    }, 250);
+    return () => clearTimeout(t);
+  }, [state.sections]);
+
+  // Build registries synchronously from children so FocusOverlay can read
+  // them in the same render. Only direct DCSection > DCArtboard children are
+  // walked — wrapping them in other elements opts out of focus/reorder.
+  const registry = {};     // slotId -> { sectionId, artboard }
+  const sectionMeta = {};  // sectionId -> { title, subtitle, slotIds[] }
+  const sectionOrder = [];
+  React.Children.forEach(children, (sec) => {
+    if (!sec || sec.type !== DCSection) return;
+    const sid = sec.props.id ?? sec.props.title;
+    if (!sid) return;
+    sectionOrder.push(sid);
+    const persisted = state.sections[sid] || {};
+    const srcIds = [];
+    React.Children.forEach(sec.props.children, (ab) => {
+      if (!ab || ab.type !== DCArtboard) return;
+      const aid = ab.props.id ?? ab.props.label;
+      if (!aid) return;
+      registry[`${sid}/${aid}`] = { sectionId: sid, artboard: ab };
+      srcIds.push(aid);
+    });
+    const kept = (persisted.order || []).filter((k) => srcIds.includes(k));
+    sectionMeta[sid] = {
+      title: persisted.title ?? sec.props.title,
+      subtitle: sec.props.subtitle,
+      slotIds: [...kept, ...srcIds.filter((k) => !kept.includes(k))],
+    };
+  });
+
+  const api = React.useMemo(() => ({
+    state,
+    section: (id) => state.sections[id] || {},
+    patchSection: (id, p) => setState((s) => ({
+      ...s,
+      sections: { ...s.sections, [id]: { ...s.sections[id], ...(typeof p === 'function' ? p(s.sections[id] || {}) : p) } },
+    })),
+    setFocus: (slotId) => setState((s) => ({ ...s, focus: slotId })),
+  }), [state]);
+
+  // Esc exits focus; any outside pointerdown commits an in-progress rename.
+  React.useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') api.setFocus(null); };
+    const onPd = (e) => {
+      const ae = document.activeElement;
+      if (ae && ae.isContentEditable && !ae.contains(e.target)) ae.blur();
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPd, true);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPd, true);
+    };
+  }, [api]);
+
+  return (
+    <DCCtx.Provider value={api}>
+      <DCViewport minScale={minScale} maxScale={maxScale} style={style}>{ready && children}</DCViewport>
+      {state.focus && registry[state.focus] && (
+        <DCFocusOverlay entry={registry[state.focus]} sectionMeta={sectionMeta} sectionOrder={sectionOrder} />
+      )}
+    </DCCtx.Provider>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// DCViewport — transform-based pan/zoom (internal)
+//
+// Input mapping (Figma-style):
+//   • trackpad pinch  → zoom   (ctrlKey wheel; Safari gesture* events)
+//   • trackpad scroll → pan    (two-finger)
+//   • mouse wheel     → zoom   (notched; distinguished from trackpad scroll)
+//   • middle-drag / primary-drag-on-bg → pan
+//
+// Transform state lives in a ref and is written straight to the DOM
+// (translate3d + will-change) so wheel ticks don't go through React —
+// keeps pans at 60fps on dense canvases.
+// ─────────────────────────────────────────────────────────────
+function DCViewport({ children, minScale = 0.1, maxScale = 8, style = {} }) {
+  const vpRef = React.useRef(null);
+  const worldRef = React.useRef(null);
+  const tf = React.useRef({ x: 0, y: 0, scale: 1 });
+
+  const apply = React.useCallback(() => {
+    const { x, y, scale } = tf.current;
+    const el = worldRef.current;
+    if (el) el.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+  }, []);
+
+  React.useEffect(() => {
+    const vp = vpRef.current;
+    if (!vp) return;
+
+    const zoomAt = (cx, cy, factor) => {
+      const r = vp.getBoundingClientRect();
+      const px = cx - r.left, py = cy - r.top;
+      const t = tf.current;
+      const next = Math.min(maxScale, Math.max(minScale, t.scale * factor));
+      const k = next / t.scale;
+      // keep the world point under the cursor fixed
+      t.x = px - (px - t.x) * k;
+      t.y = py - (py - t.y) * k;
+      t.scale = next;
+      apply();
+    };
+
+    // Mouse-wheel vs trackpad-scroll heuristic. A physical wheel sends
+    // line-mode deltas (Firefox) or large integer pixel deltas with no X
+    // component (Chrome/Safari, typically multiples of 100/120). Trackpad
+    // two-finger scroll sends small/fractional pixel deltas, often with
+    // non-zero deltaX. ctrlKey is set by the browser for trackpad pinch.
+    const isMouseWheel = (e) =>
+      e.deltaMode !== 0 ||
+      (e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 40);
+
+    const onWheel = (e) => {
+      e.preventDefault();
+      if (isGesturing) return; // Safari: gesture* owns the pinch — discard concurrent wheels
+      if (e.ctrlKey) {
+        // trackpad pinch (or explicit ctrl+wheel)
+        zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.01));
+      } else if (isMouseWheel(e)) {
+        // notched mouse wheel — fixed-ratio step per click
+        zoomAt(e.clientX, e.clientY, Math.exp(-Math.sign(e.deltaY) * 0.18));
+      } else {
+        // trackpad two-finger scroll — pan
+        tf.current.x -= e.deltaX;
+        tf.current.y -= e.deltaY;
+        apply();
+      }
+    };
+
+    // Safari sends native gesture* events for trackpad pinch with a smooth
+    // e.scale; preferring these over the ctrl+wheel fallback gives a much
+    // better feel there. No-ops on other browsers. Safari also fires
+    // ctrlKey wheel events during the same pinch — isGesturing makes
+    // onWheel drop those entirely so they neither zoom nor pan.
+    let gsBase = 1;
+    let isGesturing = false;
+    const onGestureStart = (e) => { e.preventDefault(); isGesturing = true; gsBase = tf.current.scale; };
+    const onGestureChange = (e) => {
+      e.preventDefault();
+      zoomAt(e.clientX, e.clientY, (gsBase * e.scale) / tf.current.scale);
+    };
+    const onGestureEnd = (e) => { e.preventDefault(); isGesturing = false; };
+
+    // Drag-pan: middle button anywhere, or primary button on canvas
+    // background (anything that isn't an artboard or an inline editor).
+    let drag = null;
+    const onPointerDown = (e) => {
+      const onBg = !e.target.closest('[data-dc-slot], .dc-editable');
+      if (!(e.button === 1 || (e.button === 0 && onBg))) return;
+      e.preventDefault();
+      vp.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, lx: e.clientX, ly: e.clientY };
+      vp.style.cursor = 'grabbing';
+    };
+    const onPointerMove = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      tf.current.x += e.clientX - drag.lx;
+      tf.current.y += e.clientY - drag.ly;
+      drag.lx = e.clientX; drag.ly = e.clientY;
+      apply();
+    };
+    const onPointerUp = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      vp.releasePointerCapture(e.pointerId);
+      drag = null;
+      vp.style.cursor = '';
+    };
+
+    vp.addEventListener('wheel', onWheel, { passive: false });
+    vp.addEventListener('gesturestart', onGestureStart, { passive: false });
+    vp.addEventListener('gesturechange', onGestureChange, { passive: false });
+    vp.addEventListener('gestureend', onGestureEnd, { passive: false });
+    vp.addEventListener('pointerdown', onPointerDown);
+    vp.addEventListener('pointermove', onPointerMove);
+    vp.addEventListener('pointerup', onPointerUp);
+    vp.addEventListener('pointercancel', onPointerUp);
+    return () => {
+      vp.removeEventListener('wheel', onWheel);
+      vp.removeEventListener('gesturestart', onGestureStart);
+      vp.removeEventListener('gesturechange', onGestureChange);
+      vp.removeEventListener('gestureend', onGestureEnd);
+      vp.removeEventListener('pointerdown', onPointerDown);
+      vp.removeEventListener('pointermove', onPointerMove);
+      vp.removeEventListener('pointerup', onPointerUp);
+      vp.removeEventListener('pointercancel', onPointerUp);
+    };
+  }, [apply, minScale, maxScale]);
+
+  const gridSvg = `url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M120 0H0v120' fill='none' stroke='${encodeURIComponent(DC.grid)}' stroke-width='1'/%3E%3C/svg%3E")`;
+  return (
+    <div
+      ref={vpRef}
+      className="design-canvas"
+      style={{
+        height: '100vh', width: '100vw',
+        background: DC.bg,
+        overflow: 'hidden',
+        overscrollBehavior: 'none',
+        touchAction: 'none',
+        position: 'relative',
+        fontFamily: DC.font,
+        boxSizing: 'border-box',
+        ...style,
+      }}
+    >
+      <div
+        ref={worldRef}
+        style={{
+          position: 'absolute', top: 0, left: 0,
+          transformOrigin: '0 0',
+          willChange: 'transform',
+          width: 'max-content', minWidth: '100%',
+          minHeight: '100%',
+          padding: '60px 0 80px',
+        }}
+      >
+        <div style={{ position: 'absolute', inset: -6000, backgroundImage: gridSvg, backgroundSize: '120px 120px', pointerEvents: 'none', zIndex: -1 }} />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// DCSection — editable title + h-row of artboards in persisted order
+// ─────────────────────────────────────────────────────────────
+function DCSection({ id, title, subtitle, children, gap = 48 }) {
+  const ctx = React.useContext(DCCtx);
+  const sid = id ?? title;
+  const all = React.Children.toArray(children);
+  const artboards = all.filter((c) => c && c.type === DCArtboard);
+  const rest = all.filter((c) => !(c && c.type === DCArtboard));
+  const srcOrder = artboards.map((a) => a.props.id ?? a.props.label);
+  const sec = (ctx && sid && ctx.section(sid)) || {};
+
+  const order = React.useMemo(() => {
+    const kept = (sec.order || []).filter((k) => srcOrder.includes(k));
+    return [...kept, ...srcOrder.filter((k) => !kept.includes(k))];
+  }, [sec.order, srcOrder.join('|')]);
+
+  const byId = Object.fromEntries(artboards.map((a) => [a.props.id ?? a.props.label, a]));
+
+  return (
+    <div data-dc-section={sid} style={{ marginBottom: 80, position: 'relative' }}>
+      <div style={{ padding: '0 60px 56px' }}>
+        <DCEditable tag="div" value={sec.title ?? title}
+          onChange={(v) => ctx && sid && ctx.patchSection(sid, { title: v })}
+          style={{ fontSize: 28, fontWeight: 600, color: DC.title, letterSpacing: -0.4, marginBottom: 6, display: 'inline-block' }} />
+        {subtitle && <div style={{ fontSize: 16, color: DC.subtitle }}>{subtitle}</div>}
+      </div>
+      <div style={{ display: 'flex', gap, padding: '0 60px', alignItems: 'flex-start', width: 'max-content' }}>
+        {order.map((k) => (
+          <DCArtboardFrame key={k} sectionId={sid} artboard={byId[k]} order={order}
+            label={(sec.labels || {})[k] ?? byId[k].props.label}
+            onRename={(v) => ctx && ctx.patchSection(sid, (x) => ({ labels: { ...x.labels, [k]: v } }))}
+            onReorder={(next) => ctx && ctx.patchSection(sid, { order: next })}
+            onFocus={() => ctx && ctx.setFocus(`${sid}/${k}`)} />
+        ))}
+      </div>
+      {rest}
+    </div>
+  );
+}
+
+// DCArtboard — marker; rendered by DCArtboardFrame via DCSection.
+function DCArtboard() { return null; }
+
+function DCArtboardFrame({ sectionId, artboard, label, order, onRename, onReorder, onFocus }) {
+  const { id: rawId, label: rawLabel, width = 260, height = 480, children, style = {} } = artboard.props;
+  const id = rawId ?? rawLabel;
+  const ref = React.useRef(null);
+
+  // Live drag-reorder: dragged card sticks to cursor; siblings slide into
+  // their would-be slots in real time via transforms. DOM order only
+  // changes on drop.
+  const onGripDown = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const me = ref.current;
+    // translateX is applied in local (pre-scale) space but pointer deltas and
+    // getBoundingClientRect().left are screen-space — divide by the viewport's
+    // current scale so the dragged card tracks the cursor at any zoom level.
+    const scale = me.getBoundingClientRect().width / me.offsetWidth || 1;
+    const peers = Array.from(document.querySelectorAll(`[data-dc-section="${sectionId}"] [data-dc-slot]`));
+    const homes = peers.map((el) => ({ el, id: el.dataset.dcSlot, x: el.getBoundingClientRect().left }));
+    const slotXs = homes.map((h) => h.x);
+    const startIdx = order.indexOf(id);
+    const startX = e.clientX;
+    let liveOrder = order.slice();
+    me.classList.add('dc-dragging');
+
+    const layout = () => {
+      for (const h of homes) {
+        if (h.id === id) continue;
+        const slot = liveOrder.indexOf(h.id);
+        h.el.style.transform = `translateX(${(slotXs[slot] - h.x) / scale}px)`;
+      }
+    };
+
+    const move = (ev) => {
+      const dx = ev.clientX - startX;
+      me.style.transform = `translateX(${dx / scale}px)`;
+      const cur = homes[startIdx].x + dx;
+      let nearest = 0, best = Infinity;
+      for (let i = 0; i < slotXs.length; i++) {
+        const d = Math.abs(slotXs[i] - cur);
+        if (d < best) { best = d; nearest = i; }
+      }
+      if (liveOrder.indexOf(id) !== nearest) {
+        liveOrder = order.filter((k) => k !== id);
+        liveOrder.splice(nearest, 0, id);
+        layout();
+      }
+    };
+
+    const up = () => {
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerup', up);
+      const finalSlot = liveOrder.indexOf(id);
+      me.classList.remove('dc-dragging');
+      me.style.transform = `translateX(${(slotXs[finalSlot] - homes[startIdx].x) / scale}px)`;
+      // After the settle transition, kill transitions + clear transforms +
+      // commit the reorder in the same frame so there's no visual snap-back.
+      setTimeout(() => {
+        for (const h of homes) { h.el.style.transition = 'none'; h.el.style.transform = ''; }
+        if (liveOrder.join('|') !== order.join('|')) onReorder(liveOrder);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          for (const h of homes) h.el.style.transition = '';
+        }));
+      }, 180);
+    };
+    document.addEventListener('pointermove', move);
+    document.addEventListener('pointerup', up);
+  };
+
+  return (
+    <div ref={ref} data-dc-slot={id} style={{ position: 'relative', flexShrink: 0 }}>
+      <div className="dc-labelrow" style={{ position: 'absolute', bottom: '100%', left: -4, marginBottom: 4, color: DC.label }}>
+        <div className="dc-grip" onPointerDown={onGripDown} title="Drag to reorder">
+          <svg width="9" height="13" viewBox="0 0 9 13" fill="currentColor"><circle cx="2" cy="2" r="1.1"/><circle cx="7" cy="2" r="1.1"/><circle cx="2" cy="6.5" r="1.1"/><circle cx="7" cy="6.5" r="1.1"/><circle cx="2" cy="11" r="1.1"/><circle cx="7" cy="11" r="1.1"/></svg>
+        </div>
+        <div className="dc-labeltext" onClick={onFocus} title="Click to focus">
+          <DCEditable value={label} onChange={onRename} onClick={(e) => e.stopPropagation()}
+            style={{ fontSize: 15, fontWeight: 500, color: DC.label, lineHeight: 1 }} />
+        </div>
+      </div>
+      <button className="dc-expand" onClick={onFocus} onPointerDown={(e) => e.stopPropagation()} title="Focus">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M7 1h4v4M5 11H1V7M11 1L7.5 4.5M1 11l3.5-3.5"/></svg>
+      </button>
+      <div className="dc-card"
+        style={{ borderRadius: 2, boxShadow: '0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06)', overflow: 'hidden', width, height, background: '#fff', ...style }}>
+        {children || <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#bbb', fontSize: 13, fontFamily: DC.font }}>{id}</div>}
+      </div>
+    </div>
+  );
+}
+
+// Inline rename — commits on blur or Enter.
+function DCEditable({ value, onChange, style, tag = 'span', onClick }) {
+  const T = tag;
+  return (
+    <T className="dc-editable" contentEditable suppressContentEditableWarning
+      onClick={onClick}
+      onPointerDown={(e) => e.stopPropagation()}
+      onBlur={(e) => onChange && onChange(e.currentTarget.textContent)}
+      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } }}
+      style={style}>{value}</T>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Focus mode — overlay one artboard; ←/→ within section, ↑/↓ across
+// sections, Esc or backdrop click to exit.
+// ─────────────────────────────────────────────────────────────
+function DCFocusOverlay({ entry, sectionMeta, sectionOrder }) {
+  const ctx = React.useContext(DCCtx);
+  const { sectionId, artboard } = entry;
+  const sec = ctx.section(sectionId);
+  const meta = sectionMeta[sectionId];
+  const peers = meta.slotIds;
+  const aid = artboard.props.id ?? artboard.props.label;
+  const idx = peers.indexOf(aid);
+  const secIdx = sectionOrder.indexOf(sectionId);
+
+  const go = (d) => { const n = peers[(idx + d + peers.length) % peers.length]; if (n) ctx.setFocus(`${sectionId}/${n}`); };
+  const goSection = (d) => {
+    const ns = sectionOrder[(secIdx + d + sectionOrder.length) % sectionOrder.length];
+    const first = sectionMeta[ns] && sectionMeta[ns].slotIds[0];
+    if (first) ctx.setFocus(`${ns}/${first}`);
+  };
+
+  React.useEffect(() => {
+    const k = (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); goSection(-1); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); goSection(1); }
+    };
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  });
+
+  const { width = 260, height = 480, children } = artboard.props;
+  const [vp, setVp] = React.useState({ w: window.innerWidth, h: window.innerHeight });
+  React.useEffect(() => { const r = () => setVp({ w: window.innerWidth, h: window.innerHeight }); window.addEventListener('resize', r); return () => window.removeEventListener('resize', r); }, []);
+  const scale = Math.max(0.1, Math.min((vp.w - 200) / width, (vp.h - 260) / height, 2));
+
+  const [ddOpen, setDd] = React.useState(false);
+  const Arrow = ({ dir, onClick }) => (
+    <button onClick={(e) => { e.stopPropagation(); onClick(); }}
+      style={{ position: 'absolute', top: '50%', [dir]: 28, transform: 'translateY(-50%)',
+        border: 'none', background: 'rgba(255,255,255,.08)', color: 'rgba(255,255,255,.9)',
+        width: 44, height: 44, borderRadius: 22, fontSize: 18, cursor: 'pointer',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background .15s' }}
+      onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,.18)')}
+      onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,.08)')}>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d={dir === 'left' ? 'M11 3L5 9l6 6' : 'M7 3l6 6-6 6'} /></svg>
+    </button>
+  );
+
+  // Portal to body so position:fixed is the real viewport regardless of any
+  // transform on DesignCanvas's ancestors (including the canvas zoom itself).
+  return ReactDOM.createPortal(
+    <div onClick={() => ctx.setFocus(null)}
+      onWheel={(e) => e.preventDefault()}
+      style={{ position: 'fixed', inset: 0, zIndex: 100, background: 'rgba(24,20,16,.6)', backdropFilter: 'blur(14px)',
+        fontFamily: DC.font, color: '#fff' }}>
+
+      {/* top bar: section dropdown (left) · close (right) */}
+      <div onClick={(e) => e.stopPropagation()}
+        style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 72, display: 'flex', alignItems: 'flex-start', padding: '16px 20px 0', gap: 16 }}>
+        <div style={{ position: 'relative' }}>
+          <button onClick={() => setDd((o) => !o)}
+            style={{ border: 'none', background: 'transparent', color: '#fff', cursor: 'pointer', padding: '6px 8px',
+              borderRadius: 6, textAlign: 'left', fontFamily: 'inherit' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: 18, fontWeight: 600, letterSpacing: -0.3 }}>{meta.title}</span>
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" style={{ opacity: .7 }}><path d="M2 4l3.5 3.5L9 4"/></svg>
+            </span>
+            {meta.subtitle && <span style={{ display: 'block', fontSize: 13, opacity: .6, fontWeight: 400, marginTop: 2 }}>{meta.subtitle}</span>}
+          </button>
+          {ddOpen && (
+            <div style={{ position: 'absolute', top: '100%', left: 0, marginTop: 4, background: '#2a251f', borderRadius: 8,
+              boxShadow: '0 8px 32px rgba(0,0,0,.4)', padding: 4, minWidth: 200, zIndex: 10 }}>
+              {sectionOrder.map((sid) => (
+                <button key={sid} onClick={() => { setDd(false); const f = sectionMeta[sid].slotIds[0]; if (f) ctx.setFocus(`${sid}/${f}`); }}
+                  style={{ display: 'block', width: '100%', textAlign: 'left', border: 'none', cursor: 'pointer',
+                    background: sid === sectionId ? 'rgba(255,255,255,.1)' : 'transparent', color: '#fff',
+                    padding: '8px 12px', borderRadius: 5, fontSize: 14, fontWeight: sid === sectionId ? 600 : 400, fontFamily: 'inherit' }}>
+                  {sectionMeta[sid].title}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div style={{ flex: 1 }} />
+        <button onClick={() => ctx.setFocus(null)}
+          onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,.12)')}
+          onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
+          style={{ border: 'none', background: 'transparent', color: 'rgba(255,255,255,.7)', width: 32, height: 32,
+            borderRadius: 16, fontSize: 20, cursor: 'pointer', lineHeight: 1, transition: 'background .12s' }}>×</button>
+      </div>
+
+      {/* card centered, label + index below — only the card itself stops
+          propagation so any backdrop click (including the margins around
+          the card) exits focus */}
+      <div
+        style={{ position: 'absolute', top: 64, bottom: 56, left: 100, right: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+        <div onClick={(e) => e.stopPropagation()} style={{ width: width * scale, height: height * scale, position: 'relative' }}>
+          <div style={{ width, height, transform: `scale(${scale})`, transformOrigin: 'top left', background: '#fff', borderRadius: 2, overflow: 'hidden',
+            boxShadow: '0 20px 80px rgba(0,0,0,.4)' }}>
+            {children || <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#bbb' }}>{aid}</div>}
+          </div>
+        </div>
+        <div onClick={(e) => e.stopPropagation()} style={{ fontSize: 14, fontWeight: 500, opacity: .85, textAlign: 'center' }}>
+          {(sec.labels || {})[aid] ?? artboard.props.label}
+          <span style={{ opacity: .5, marginLeft: 10, fontVariantNumeric: 'tabular-nums' }}>{idx + 1} / {peers.length}</span>
+        </div>
+      </div>
+
+      <Arrow dir="left" onClick={() => go(-1)} />
+      <Arrow dir="right" onClick={() => go(1)} />
+
+      {/* dots */}
+      <div onClick={(e) => e.stopPropagation()}
+        style={{ position: 'absolute', bottom: 20, left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: 8 }}>
+        {peers.map((p, i) => (
+          <button key={p} onClick={() => ctx.setFocus(`${sectionId}/${p}`)}
+            style={{ border: 'none', padding: 0, cursor: 'pointer', width: 6, height: 6, borderRadius: 3,
+              background: i === idx ? '#fff' : 'rgba(255,255,255,.3)' }} />
+        ))}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
+// Post-it — absolute-positioned sticky note
+// ─────────────────────────────────────────────────────────────
+function DCPostIt({ children, top, left, right, bottom, rotate = -2, width = 180 }) {
+  return (
+    <div style={{
+      position: 'absolute', top, left, right, bottom, width,
+      background: DC.postitBg, padding: '14px 16px',
+      fontFamily: '"Comic Sans MS", "Marker Felt", "Segoe Print", cursive',
+      fontSize: 14, lineHeight: 1.4, color: DC.postitText,
+      boxShadow: '0 2px 8px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08)',
+      transform: `rotate(${rotate}deg)`,
+      zIndex: 5,
+    }}>{children}</div>
+  );
+}
+
+Object.assign(window, { DesignCanvas, DCSection, DCArtboard, DCPostIt });
+  </script>
+
+  <!-- 02-prims: TweaksPanel (painel lateral de ajustes) + helpers -->
+  <script type="text/babel" data-presets="react">
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;width:100%;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-noncommentable=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">{children}</div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+function TweakColor({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <input type="color" className="twk-swatch" value={value}
+             onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+  </script>
+
+  <!-- 03-prims: Primitivas do wireframe (Status, AppBar, Banner, BottomNav, Lo, Note, MATERIALS) -->
+  <script type="text/babel" data-presets="react">
+// Wireframe primitives — shared chrome (status bar, app bar, nav, etc.)
+
+const Status = ({ time = "07:32" }) => (
+  <div className="wf-status">
+    <span>{time}</span>
+    <span className="icons">
+      <span className="ic wifi"></span>
+      <span className="ic"></span>
+      <span className="ic bat"></span>
+    </span>
+  </div>
+);
+
+const AppBar = ({ title, sub, back = false, right = null }) => (
+  <div className="wf-appbar">
+    {back && <div className="back">←</div>}
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <h1>{title}</h1>
+      {sub && <div className="sub">{sub}</div>}
+    </div>
+    {right}
+  </div>
+);
+
+const Banner = ({ kind = "warn", children }) => (
+  <div className={`wf-banner ${kind === "ok" ? "ok" : ""}`}>
+    <span className="dot"></span>
+    <span style={{ flex: 1 }}>{children}</span>
+  </div>
+);
+
+const BottomNav = ({ active = "rota" }) => {
+  const items = [
+    { k: "rota", g: "▦", l: "Rota" },
+    { k: "coleta", g: "+", l: "Coletar" },
+    { k: "hist", g: "≡", l: "Histórico" },
+    { k: "perfil", g: "○", l: "Perfil" },
+  ];
+  return (
+    <div className="wf-bottomnav">
+      {items.map((i) => (
+        <div key={i.k} className={`nav-item ${active === i.k ? "active" : ""}`}>
+          <span className="icon">{i.g}</span>
+          <span>{i.l}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// Sketchy placeholder text helper
+const Lo = ({ w = 100, h = 10 }) => (
+  <span
+    style={{
+      display: "inline-block",
+      width: typeof w === "number" ? `${w}px` : w,
+      height: h,
+      background: "var(--hair-2)",
+      borderRadius: 2,
+    }}
+  ></span>
+);
+
+// Annotation note (positioned absolutely on canvas around screens)
+const Note = ({ x, y, children, w = 160, arrow }) => (
+  <div className="wf-note" style={{ left: x, top: y, width: w }}>
+    {arrow === "up" && <div className="arrow">↑</div>}
+    {arrow === "left" && <div className="arrow" style={{ display: "inline" }}>← </div>}
+    {children}
+    {arrow === "right" && <span className="arrow"> →</span>}
+    {arrow === "down" && <div className="arrow">↓</div>}
+  </div>
+);
+
+// Material list (reused in pesagem)
+const MATERIALS = [
+  { k: "papel", n: "Papel",      f: "1.0 pt/kg",  sw: "sw-papel" },
+  { k: "plast", n: "Plástico",   f: "1.5 pt/kg",  sw: "sw-plastico" },
+  { k: "vidro", n: "Vidro",      f: "0.8 pt/kg",  sw: "sw-vidro" },
+  { k: "metal", n: "Metal",      f: "2.0 pt/kg",  sw: "sw-metal" },
+  { k: "organ", n: "Orgânico",   f: "0.5 pt/kg",  sw: "sw-organico" },
+];
+
+Object.assign(window, { Status, AppBar, Banner, BottomNav, Lo, Note, MATERIALS });
+  </script>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <!-- TELAS                                                          -->
+  <!-- 04-screens: 01 Login · 02 Home · 03 Rota                       -->
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <script type="text/babel" data-presets="react">
+// Telas: 01 Login, 02 Home/Dashboard, 03 Rota
+// Todas em 2-3 variações (A/B/C)
+
+// ─────────────────────────────────────────────────────────────
+// 01 · LOGIN — autenticação do coletor
+// ─────────────────────────────────────────────────────────────
+
+const LoginA = () => (
+  <div className="wf-screen">
+    <Status />
+    <div className="wf-body" style={{ justifyContent: "center", padding: 28, gap: 18 }}>
+      <div style={{ marginBottom: 12 }}>
+        <div className="hand bold" style={{ fontSize: 30, lineHeight: 1.1 }}>Coleta<br/>Premiada</div>
+        <div className="small muted" style={{ marginTop: 8 }}>Aplicativo do Coletor</div>
+      </div>
+
+      <div className="wf-field">
+        <span className="lbl">Sua matrícula</span>
+        <div className="wf-input"><span className="ph">Digite o número</span></div>
+      </div>
+      <div className="wf-field">
+        <span className="lbl">Sua senha</span>
+        <div className="wf-input focus"><span>••••••</span><span className="caret"></span><span style={{ marginLeft: "auto" }} className="small muted">👁 mostrar</span></div>
+      </div>
+
+      <div className="row between small muted" style={{ marginTop: -4 }}>
+        <span>☐ Continuar conectado</span>
+        <span style={{ textDecoration: "underline" }}>Esqueci a senha</span>
+      </div>
+
+      <button className="wf-btn primary full" style={{ marginTop: 10 }}>Entrar</button>
+
+      <div className="small muted center" style={{ marginTop: "auto" }}>
+        Prefeitura · Meio Ambiente
+      </div>
+    </div>
+  </div>
+);
+
+const LoginB = () => (
+  <div className="wf-screen">
+    <Status />
+    <div className="wf-body" style={{ justifyContent: "center", padding: 24, gap: 14 }}>
+      <div className="wf-ph" style={{ height: 80, width: 80, alignSelf: "center", borderRadius: 18 }}>logo</div>
+      <div className="hand bold center" style={{ fontSize: 24 }}>Coleta Premiada</div>
+      <div className="small muted center">Quem está entrando?</div>
+
+      <div className="wf-card soft" style={{ padding: 14, marginTop: 8 }}>
+        <div className="col">
+          <div className="wf-field">
+            <span className="lbl">Sua matrícula</span>
+            <div className="wf-input"><span className="ph">Digite o número</span></div>
+          </div>
+          <div className="wf-field">
+            <span className="lbl">Sua senha</span>
+            <div className="wf-input"><span className="ph">••••••••</span></div>
+          </div>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">Entrar →</button>
+      <button className="wf-btn ghost full"><span style={{ fontSize: 14 }}>⌧  Usar leitor de crachá</span></button>
+
+      <div className="small muted center" style={{ marginTop: 8 }}>versão 0.1</div>
+    </div>
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────
+// 02 · HOME / DASHBOARD do dia
+// ─────────────────────────────────────────────────────────────
+
+const HomeA = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar
+      title="Olá, Marcos"
+      sub="Terça, 23 de abril"
+      right={<div className="wf-sync"><span style={{ color: "var(--accent-ink)" }}>●</span><span>Conectado</span></div>}
+    />
+    <div className="wf-body">
+      <div className="wf-h">Sua rota de hoje<span className="rule"></span></div>
+
+      <div className="wf-card accent">
+        <div className="row between">
+          <div>
+            <div className="label">Bairro</div>
+            <div className="hand bold" style={{ fontSize: 19 }}>Vila Nova</div>
+          </div>
+          <div className="hand bold" style={{ fontSize: 26 }}>14<span className="small muted" style={{ fontWeight: 400 }}> de 48</span></div>
+        </div>
+        <div className="wf-steps" style={{ marginTop: 10 }}>
+          <span>14</span>
+          <div className="step on" style={{ flex: 0.3 }}></div>
+          <div className="step"></div>
+          <span>48</span>
+        </div>
+      </div>
+
+      <div className="row" style={{ gap: 10 }}>
+        <div className="wf-card flex1">
+          <div className="label">Coletado hoje</div>
+          <div className="value">87,4<span className="unit">kg</span></div>
+        </div>
+        <div className="wf-card flex1">
+          <div className="label">Pontos</div>
+          <div className="value">102</div>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">▶  Continuar a rota</button>
+      <button className="wf-btn ghost full">+  Coleta sem rota</button>
+
+      <div className="wf-h" style={{ marginTop: 8 }}>Últimas coletas<span className="rule"></span></div>
+      <div className="wf-list">
+        <div className="wf-list-item">
+          <span className="num done">✓</span>
+          <div className="body">
+            <div className="title">Rua das Flores, 142</div>
+            <div className="meta">07h24 · Plástico · 3,2 kg</div>
+          </div>
+          <span className="arrow">›</span>
+        </div>
+        <div className="wf-list-item">
+          <span className="num done">✓</span>
+          <div className="body">
+            <div className="title">Rua das Flores, 156</div>
+            <div className="meta">07h18 · Papel · 5,8 kg</div>
+          </div>
+          <span className="arrow">›</span>
+        </div>
+      </div>
+    </div>
+    <BottomNav active="rota" />
+  </div>
+);
+
+const HomeB = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Hoje" sub="ROTA R-12 · VILA NOVA" />
+    <div className="wf-body tight">
+      <div className="hand" style={{ fontSize: 15 }}>Olá Marcos, bom dia.</div>
+
+      {/* big progress card */}
+      <div className="wf-card" style={{ padding: 16 }}>
+        <div className="row between" style={{ alignItems: "baseline" }}>
+          <div className="hand bold" style={{ fontSize: 44, lineHeight: 1 }}>14<span className="tiny muted" style={{ fontFamily: "var(--mono)", fontSize: 14, fontWeight: 400 }}> de 48</span></div>
+          <div className="tiny muted upper">imóveis</div>
+        </div>
+        <div style={{ height: 8, background: "var(--hair-2)", borderRadius: 4, marginTop: 10, overflow: "hidden" }}>
+          <div style={{ width: "29%", height: "100%", background: "var(--accent)" }}></div>
+        </div>
+        <div className="row between tiny muted" style={{ marginTop: 6 }}>
+          <span>previsto encerrar 11:40</span>
+          <span>~2h restantes</span>
+        </div>
+      </div>
+
+      {/* KPI grid 4 */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+        <div className="wf-card soft"><div className="label">kg coletados</div><div className="value">87,4</div></div>
+        <div className="wf-card soft"><div className="label">pontos</div><div className="value">102</div></div>
+        <div className="wf-card soft"><div className="label">recusas</div><div className="value">2</div></div>
+        <div className="wf-card soft"><div className="label">fora da fila</div><div className="value">25</div></div>
+      </div>
+
+      <button className="wf-btn primary full" style={{ marginTop: 4 }}>▶  Próximo imóvel</button>
+
+      <div className="wf-card" style={{ padding: 10 }}>
+        <div className="row between">
+          <div>
+            <div className="tiny muted upper">Próximo</div>
+            <div className="hand bold" style={{ fontSize: 15 }}>R. das Flores, 168</div>
+            <div className="tiny muted">insc. 12.345.678 · 80m daqui</div>
+          </div>
+          <span className="arrow hand" style={{ fontSize: 24 }}>›</span>
+        </div>
+      </div>
+    </div>
+    <BottomNav active="rota" />
+  </div>
+);
+
+const HomeC = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Coleta Premiada" sub="MARCOS · R-12" right={<div className="wf-chip warn dot">offline</div>} />
+    <div className="wf-body" style={{ padding: 0, gap: 0 }}>
+
+      {/* Map placeholder */}
+      <div className="wf-ph" style={{ height: 200, borderRadius: 0, borderLeft: "none", borderRight: "none", borderTop: "none" }}>mapa da rota · pin atual</div>
+
+      <div style={{ padding: 14, display: "flex", flexDirection: "column", gap: 12 }}>
+        <div className="row between">
+          <div className="hand bold" style={{ fontSize: 17 }}>Vila Nova — R-12</div>
+          <div className="small muted">14 de 48 · 29%</div>
+        </div>
+
+        <div className="row" style={{ gap: 8, overflowX: "auto" }}>
+          <div className="wf-chip on">▶ continuar</div>
+          <div className="wf-chip">+ avulsa</div>
+          <div className="wf-chip">⌧ QR</div>
+          <div className="wf-chip">↻ sincronizar</div>
+        </div>
+
+        <div className="wf-h">Resumo do turno<span className="rule"></span></div>
+
+        <div className="row" style={{ gap: 8 }}>
+          <div className="wf-card flex1"><div className="label">kg</div><div className="value">87,4</div></div>
+          <div className="wf-card flex1"><div className="label">pts</div><div className="value">102</div></div>
+          <div className="wf-card flex1"><div className="label">fila</div><div className="value">5</div></div>
+        </div>
+
+        <div className="wf-card soft" style={{ padding: 10 }}>
+          <div className="small bold">5 coletas aguardando envio</div>
+          <div className="row between" style={{ marginTop: 6 }}>
+            <span className="hand" style={{ fontSize: 14 }}>tentar enviar agora</span>
+            <span className="arrow hand">↻</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <BottomNav active="rota" />
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────
+// 03 · ROTA / Lista de imóveis
+// ─────────────────────────────────────────────────────────────
+
+const RotaA = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Rota R-12" sub="Vila Nova · 48 imóveis" back right={<span className="hand muted">⌕</span>} />
+    <div className="wf-body tight">
+      <div className="row" style={{ gap: 6, overflowX: "auto" }}>
+        <div className="wf-chip on">todos · 48</div>
+        <div className="wf-chip">pendentes · 34</div>
+        <div className="wf-chip">feitos · 14</div>
+        <div className="wf-chip">recusas · 2</div>
+      </div>
+
+      <div className="wf-h">Rua das Flores<span className="rule"></span></div>
+      <div className="wf-list">
+        {[
+          { st: "done", n: "142", body: "fam. Silva · 3,2 kg",  m: "07:24" },
+          { st: "done", n: "156", body: "fam. Souza · 5,8 kg",  m: "07:18" },
+          { st: "done", n: "164", body: "—",                     m: "ausente" },
+          { st: "next", n: "168", body: "agendado · 4 sacos",    m: "agora" },
+          { st: "",     n: "172", body: "imóvel adimplente",     m: "—" },
+          { st: "",     n: "180", body: "—",                     m: "—" },
+          { st: "skip", n: "188", body: "fora do programa",      m: "—" },
+        ].map((it, i) => (
+          <div key={i} className="wf-list-item">
+            <span className={`num ${it.st}`}>
+              {it.st === "done" ? "✓" : it.st === "next" ? "▶" : it.st === "skip" ? "—" : i + 1}
+            </span>
+            <div className="body">
+              <div className="title">Nº {it.n}</div>
+              <div className="meta">{it.body}</div>
+            </div>
+            <div className="meta tiny" style={{ textAlign: "right" }}>{it.m}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <BottomNav active="rota" />
+  </div>
+);
+
+const RotaB = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Próximos" sub="3 imóveis a 200m" back />
+    <div className="wf-body">
+      <div className="wf-card accent" style={{ padding: 14 }}>
+        <div className="small bold upper" style={{ marginBottom: 4 }}>↳ próximo</div>
+        <div className="hand bold" style={{ fontSize: 18 }}>Rua das Flores, 168</div>
+        <div className="small muted">imóvel nº 168 · 80m daqui</div>
+        <div className="row" style={{ gap: 6, marginTop: 8 }}>
+          <div className="wf-chip">papel hoje</div>
+          <div className="wf-chip">vidro hoje</div>
+        </div>
+        <button className="wf-btn primary full" style={{ marginTop: 10 }}>iniciar coleta →</button>
+      </div>
+
+      <div className="wf-h">Em seguida<span className="rule"></span></div>
+
+      <div className="wf-card" style={{ padding: 12 }}>
+        <div className="hand bold">Rua das Flores, 172</div>
+        <div className="small muted">110m daqui</div>
+      </div>
+      <div className="wf-card" style={{ padding: 12 }}>
+        <div className="hand bold">Rua das Flores, 180</div>
+        <div className="small muted">180m daqui</div>
+      </div>
+
+      <button className="wf-btn ghost full">ver lista completa</button>
+    </div>
+    <BottomNav active="rota" />
+  </div>
+);
+
+Object.assign(window, { LoginA, LoginB, HomeA, HomeB, HomeC, RotaA, RotaB });
+  </script>
+
+  <!-- 05-screens: 04 Identificação · 05 Pesagem · 06 Foto -->
+  <script type="text/babel" data-presets="react">
+// Telas: 04 Identificação do imóvel, 05 Pesagem, 06 Foto/Evidência, 07 Confirmação
+
+// ─────────────────────────────────────────────────────────────
+// 04 · IDENTIFICAR IMÓVEL — número do imóvel digitado
+// ─────────────────────────────────────────────────────────────
+
+const IdentA = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Identificar imóvel" sub="1 de 4 · Número do imóvel" back />
+    <div className="wf-body">
+      <div className="wf-steps">
+        <div className="step on"></div>
+        <div className="step"></div>
+        <div className="step"></div>
+        <div className="step"></div>
+      </div>
+
+      <div className="hand bold" style={{ fontSize: 19 }}>Número do imóvel</div>
+      <div className="small muted">Esse número está no carnê do IPTU.</div>
+
+      <div className="wf-input focus" style={{ padding: "14px 14px", fontSize: 18 }}>
+        <span className="mono bold" style={{ fontSize: 18, letterSpacing: 1.5 }}>12.345.6</span>
+        <span className="caret"></span>
+        <span className="ph mono" style={{ marginLeft: 2 }}>__</span>
+      </div>
+      <div className="small muted">Como aparece no carnê: 00.000.000</div>
+
+      {/* numeric keypad */}
+      <div className="wf-numpad" style={{ marginTop: 4 }}>
+        {["1","2","3","4","5","6","7","8","9"].map(k => <div key={k} className="k">{k}</div>)}
+        <div className="k k-fn">.</div>
+        <div className="k">0</div>
+        <div className="k k-fn">⌫</div>
+      </div>
+
+      <button className="wf-btn primary full">Buscar imóvel →</button>
+    </div>
+  </div>
+);
+
+const IdentB = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Identificar imóvel" sub="1 de 4 · Conferir dados" back />
+    <div className="wf-body">
+      <div className="wf-steps">
+        <div className="step on"></div><div className="step"></div><div className="step"></div><div className="step"></div>
+      </div>
+
+      <div className="row" style={{ gap: 6 }}>
+        <div className="wf-chip on">Número</div>
+        <div className="wf-chip">QR Code</div>
+        <div className="wf-chip">Endereço</div>
+      </div>
+
+      <div className="wf-field">
+        <span className="lbl">Número do imóvel (do IPTU)</span>
+        <div className="wf-input"><span className="mono bold">12.345.678</span></div>
+      </div>
+
+      {/* result preview */}
+      <div className="wf-card accent">
+        <div className="small bold">Imóvel encontrado</div>
+        <div className="hand bold" style={{ fontSize: 17, marginTop: 4 }}>Rua das Flores, 168</div>
+        <div className="small muted">Bairro Vila Nova</div>
+        <hr className="wf-hr" />
+        <div className="row between small">
+          <span>Morador</span><span className="bold">José S.</span>
+        </div>
+        <div className="row between small">
+          <span>Pode participar</span><span className="bold" style={{ color: "var(--accent-ink)" }}>✓ Sim</span>
+        </div>
+        <div className="row between small">
+          <span>Última coleta</span><span>14/04 · 4,1 kg</span>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">Confirmar e pesar →</button>
+      <button className="wf-btn ghost full">Não é este imóvel</button>
+    </div>
+  </div>
+);
+
+const IdentC = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Identificar imóvel" back />
+    <div className="wf-body" style={{ gap: 10 }}>
+      <div className="hand" style={{ fontSize: 15 }}>Como deseja identificar?</div>
+
+      <button className="wf-btn full" style={{ justifyContent: "flex-start", padding: "16px 14px" }}>
+        <span className="hand" style={{ fontSize: 22 }}>⌧</span>
+        <span style={{ flex: 1, textAlign: "left" }}>
+          <div>Ler QR Code</div>
+          <div className="small muted" style={{ fontWeight: 400 }}>adesivo na fachada</div>
+        </span>
+        <span className="hand">›</span>
+      </button>
+
+      <button className="wf-btn primary full" style={{ justifyContent: "flex-start", padding: "16px 14px" }}>
+        <span className="hand" style={{ fontSize: 22 }}>#</span>
+        <span style={{ flex: 1, textAlign: "left" }}>
+          <div>Digitar número do imóvel</div>
+          <div className="small" style={{ fontWeight: 400, opacity: 0.7 }}>número do carnê do IPTU</div>
+        </span>
+        <span className="hand">›</span>
+      </button>
+
+      <button className="wf-btn full" style={{ justifyContent: "flex-start", padding: "16px 14px" }}>
+        <span className="hand" style={{ fontSize: 22 }}>⌕</span>
+        <span style={{ flex: 1, textAlign: "left" }}>
+          <div>Buscar pelo endereço</div>
+          <div className="small muted" style={{ fontWeight: 400 }}>rua e número</div>
+        </span>
+        <span className="hand">›</span>
+      </button>
+
+      <hr className="wf-hr" />
+
+      <div className="wf-h">Da rota<span className="rule"></span></div>
+
+      <div className="wf-card" style={{ padding: 10 }}>
+        <div className="row between">
+          <div>
+            <div className="hand bold">Rua das Flores, 168</div>
+            <div className="small muted">o próximo da rota · 80m</div>
+          </div>
+          <span className="hand">›</span>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────
+// 05 · PESAGEM — material + peso (digitado)
+// ─────────────────────────────────────────────────────────────
+
+const PesoA = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Pesar material" sub="2 de 4 · Rua das Flores, 168" back />
+    <div className="wf-body">
+      <div className="wf-steps">
+        <div className="step on"></div><div className="step on"></div><div className="step"></div><div className="step"></div>
+      </div>
+
+      <div className="wf-h">Tipo de material<span className="rule"></span></div>
+      <div className="col tight">
+        {MATERIALS.map((m, i) => (
+          <div key={m.k} className={`wf-mat ${i === 1 ? "sel" : ""}`}>
+            <span className={`swatch ${m.sw}`}></span>
+            <div className="name">{m.n}</div>
+            <span className="factor">{m.f}</span>
+            <span className="check">{i === 1 ? "✓" : ""}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="wf-h">Peso<span className="rule"></span></div>
+      <div className="wf-card" style={{ padding: 14 }}>
+        <div className="wf-readout">
+          <span className="num">3,2</span>
+          <span className="un">kg</span>
+        </div>
+        <div className="small muted center" style={{ marginTop: 4 }}>Digite o peso da balça</div>
+      </div>
+
+      <button className="wf-btn primary full">Continuar →</button>
+    </div>
+  </div>
+);
+
+const PesoB = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Pesar material" sub="Rua das Flores, 168" back />
+    <div className="wf-body">
+      <div className="wf-h">1. Que material é?<span className="rule"></span></div>
+      <div className="row wrap" style={{ gap: 6 }}>
+        {MATERIALS.map((m, i) => (
+          <div key={m.k} className={`wf-chip ${i === 3 ? "on" : ""}`}>
+            <span className={`swatch ${m.sw}`} style={{ width: 10, height: 10, borderRadius: 2, border: "1px solid currentColor" }}></span>
+            {m.n}
+          </div>
+        ))}
+      </div>
+
+      <div className="wf-h">2. Quanto pesa? (kg)<span className="rule"></span></div>
+      <div className="wf-card" style={{ padding: 12 }}>
+        <div className="wf-readout">
+          <span className="num">2</span>
+          <span className="num" style={{ color: "var(--accent-ink)" }}>,4</span>
+          <span className="un">kg</span>
+        </div>
+      </div>
+      <div className="wf-numpad">
+        {["1","2","3","4","5","6","7","8","9"].map(k => <div key={k} className="k">{k}</div>)}
+        <div className="k k-fn">,</div>
+        <div className="k">0</div>
+        <div className="k k-fn">⌫</div>
+      </div>
+
+      <div className="wf-card soft" style={{ padding: 10 }}>
+        <div className="row between">
+          <span className="small muted">Pontos a ganhar</span>
+          <span className="hand bold" style={{ fontSize: 18, color: "var(--accent-ink)" }}>+ 4,8 pontos</span>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">Continuar →</button>
+    </div>
+  </div>
+);
+
+const PesoC = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Múltiplos materiais" sub="R. das Flores, 168" back />
+    <div className="wf-body">
+      <div className="small muted">Pesou mais de um material? Adicione cada um.</div>
+
+      <div className="wf-list">
+        {[
+          { n: "Papel",    f: "1.0", v: "5,8", sw: "sw-papel" },
+          { n: "Plástico", f: "1.5", v: "3,2", sw: "sw-plastico" },
+        ].map((m,i) => (
+          <div key={i} className="wf-list-item">
+            <span className={`swatch ${m.sw}`} style={{ width: 24, height: 24, border: "1.5px solid var(--rule)", borderRadius: 6 }}></span>
+            <div className="body">
+              <div className="title">{m.n}</div>
+              <div className="meta">{m.f} pt/kg</div>
+            </div>
+            <div className="hand bold">{m.v} kg</div>
+            <span className="arrow">×</span>
+          </div>
+        ))}
+      </div>
+
+      <button className="wf-btn ghost full">+ adicionar outro material</button>
+
+      <div className="wf-card accent" style={{ padding: 12 }}>
+        <div className="row between">
+          <div className="small bold">Total</div>
+          <div className="hand bold" style={{ fontSize: 18 }}>9,0 kg · 10,6 pontos</div>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">Continuar →</button>
+    </div>
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────
+// 06 · CAPTURA DE FOTO / EVIDÊNCIA
+// ─────────────────────────────────────────────────────────────
+
+const FotoA = () => (
+  <div className="wf-screen" style={{ background: "#1f1d18" }}>
+    <Status />
+    {/* Top bar dark */}
+    <div style={{
+      display: "flex", alignItems: "center", padding: "10px 16px",
+      color: "#f1efe7", fontFamily: "var(--mono)", fontSize: 11,
+      borderBottom: "1px solid rgba(255,255,255,0.15)"
+    }}>
+      <span style={{ flex: 1 }} className="hand">Foto da coleta</span>
+      <span>passo 3/4</span>
+    </div>
+
+    <div className="wf-camera">
+      <div className="frame">
+        <span className="corner tl"></span>
+        <span className="corner tr"></span>
+        <span className="corner bl"></span>
+        <span className="corner br"></span>
+        enquadre o material
+      </div>
+    </div>
+
+    {/* dock */}
+    <div style={{
+      background: "#14130f", padding: "16px 18px 18px",
+      color: "#f1efe7", display: "flex", flexDirection: "column", gap: 10,
+      borderTop: "1px solid rgba(255,255,255,0.1)"
+    }}>
+      <div className="row between" style={{ fontFamily: "var(--mono)", fontSize: 10, opacity: 0.7 }}>
+        <span>flash · auto</span>
+        <span>geo · ✓ 12.345 -45.678</span>
+      </div>
+      <div className="row" style={{ justifyContent: "space-around", alignItems: "center" }}>
+        <div className="hand" style={{ fontSize: 12, opacity: 0.7 }}>pular</div>
+        <div style={{
+          width: 64, height: 64, borderRadius: "50%",
+          border: "3px solid #f1efe7",
+          display: "grid", placeItems: "center"
+        }}>
+          <div style={{ width: 50, height: 50, borderRadius: "50%", background: "#f1efe7" }}></div>
+        </div>
+        <div className="hand" style={{ fontSize: 12, opacity: 0.7 }}>galeria</div>
+      </div>
+    </div>
+  </div>
+);
+
+const FotoB = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Tirar foto" sub="3 de 4 (opcional)" back />
+    <div className="wf-body">
+      <div className="wf-steps">
+        <div className="step on"></div><div className="step on"></div><div className="step on"></div><div className="step"></div>
+      </div>
+
+      <div className="hand bold" style={{ fontSize: 17 }}>Foto do material (não é obrigatório)</div>
+      <div className="small muted">A foto ajuda se houver dúvida sobre a coleta.</div>
+
+      <div className="wf-card" style={{ padding: 0, overflow: "hidden" }}>
+        <div className="wf-ph" style={{ height: 200, borderRadius: 0, border: "none" }}>foto capturada</div>
+        <div className="row between" style={{ padding: 10 }}>
+          <div className="small muted">07h28 · GPS registrado</div>
+          <span className="hand">↻</span>
+        </div>
+      </div>
+
+      <div className="row" style={{ gap: 8 }}>
+        <button className="wf-btn ghost flex1" style={{ fontSize: 14 }}>📷  trocar</button>
+        <button className="wf-btn ghost flex1" style={{ fontSize: 14 }}>+  outra foto</button>
+      </div>
+
+      <div className="wf-field">
+        <span className="lbl">Observação (opcional)</span>
+        <div className="wf-input" style={{ alignItems: "flex-start", minHeight: 56 }}>
+          <span className="ph">ex.: material misturado, sacolas molhadas...</span>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">Continuar →</button>
+      <button className="wf-btn ghost full">pular esta etapa</button>
+    </div>
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────
+// 07 · CONFIRMAÇÃO / RESUMO
+// ─────────────────────────────────────────────────────────────
+
+const ConfA = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Confirmar coleta" sub="4 de 4 · conferir antes de salvar" back />
+    <div className="wf-body">
+      <div className="wf-steps">
+        <div className="step on"></div><div className="step on"></div><div className="step on"></div><div className="step on"></div>
+      </div>
+
+      <div className="wf-card">
+        <div className="small bold muted">Imóvel</div>
+        <div className="hand bold" style={{ fontSize: 17 }}>Rua das Flores, 168</div>
+        <div className="small muted">Morador: José S.</div>
+      </div>
+
+      <div className="wf-card">
+        <div className="small bold muted">Material e peso</div>
+        <div className="row between" style={{ marginTop: 4 }}>
+          <div className="row" style={{ gap: 8 }}>
+            <span className="swatch sw-plastico" style={{ width: 18, height: 18, border: "1.5px solid var(--rule)", borderRadius: 4, display: "inline-block" }}></span>
+            <span className="hand bold" style={{ fontSize: 15 }}>Plástico</span>
+          </div>
+          <div className="hand bold" style={{ fontSize: 17 }}>3,2 kg</div>
+        </div>
+        <hr className="wf-hr" />
+        <div className="row between small">
+          <span>Pontuação</span><span>1,5 ponto por kg</span>
+        </div>
+        <div className="row between" style={{ marginTop: 4 }}>
+          <span className="hand bold">Pontos</span>
+          <span className="hand bold" style={{ color: "var(--accent-ink)", fontSize: 18 }}>+ 4,8 pontos</span>
+        </div>
+      </div>
+
+      <div className="wf-card soft">
+        <div className="row between small">
+          <span>Foto</span><span>✓ anexada</span>
+        </div>
+        <div className="row between small">
+          <span>Local (GPS)</span><span>✓ registrado</span>
+        </div>
+        <div className="row between small">
+          <span>Data e hora</span><span>23/04 · 07h28</span>
+        </div>
+        <div className="row between small">
+          <span>Agente</span><span>Marcos Silva</span>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">✓  Salvar e ir para o próximo</button>
+      <button className="wf-btn ghost full">salvar e voltar para a rota</button>
+    </div>
+  </div>
+);
+
+const ConfB = () => (
+  <div className="wf-screen">
+    <Status />
+    <div className="wf-body" style={{ justifyContent: "center", textAlign: "center", gap: 16, padding: 32 }}>
+      <div style={{
+        width: 96, height: 96, borderRadius: "50%",
+        border: "3px solid var(--rule)", background: "var(--accent)",
+        display: "grid", placeItems: "center", margin: "0 auto",
+        fontFamily: "var(--hand)", fontWeight: 700, fontSize: 56,
+      }}>✓</div>
+
+      <div className="hand bold" style={{ fontSize: 24 }}>Coleta salva!</div>
+      <div className="small muted">Os dados ficam guardados no celular até ter sinal.</div>
+
+      <div className="wf-card" style={{ textAlign: "left" }}>
+        <div className="row between">
+          <span className="small bold muted">Imóvel</span>
+          <span className="hand bold">nº 168</span>
+        </div>
+        <hr className="wf-hr" />
+        <div className="row between">
+          <span className="small bold">Plástico</span>
+          <span className="hand bold">3,2 kg · +4,8 pontos</span>
+        </div>
+      </div>
+
+      <button className="wf-btn primary full">▶  próximo imóvel</button>
+      <button className="wf-btn ghost full">voltar para a rota</button>
+    </div>
+  </div>
+);
+
+Object.assign(window, { IdentA, IdentB, IdentC, PesoA, PesoB, PesoC, FotoA, FotoB, ConfA, ConfB });
+  </script>
+
+  <!-- 06-screens: 07 Confirmação · 08 Histórico · 09 Sincronização -->
+  <script type="text/babel" data-presets="react">
+// Telas: 08 Histórico, 09 Sincronização
+
+// ─────────────────────────────────────────────────────────────
+// 08 · HISTÓRICO de coletas do dia
+// ─────────────────────────────────────────────────────────────
+
+const HistA = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Histórico" sub="terça · 23 abr" right={<span className="hand muted">⌕</span>} />
+    <div className="wf-body tight">
+      <div className="row" style={{ gap: 6, overflowX: "auto" }}>
+        <div className="wf-chip on">hoje · 14</div>
+        <div className="wf-chip">ontem · 41</div>
+        <div className="wf-chip">semana</div>
+        <div className="wf-chip">mês</div>
+      </div>
+
+      <div className="row" style={{ gap: 8 }}>
+        <div className="wf-card flex1"><div className="label">total</div><div className="value">87,4<span className="unit">kg</span></div></div>
+        <div className="wf-card flex1"><div className="label">pontos</div><div className="value">102</div></div>
+      </div>
+
+      <div className="wf-h">07:00 — 08:00<span className="rule"></span></div>
+      <div className="wf-list">
+        {[
+          { sw: "sw-plastico", n: "R. das Flores, 168", m: "plástico · 3,2 kg", t: "07:28" },
+          { sw: "sw-papel",    n: "R. das Flores, 156", m: "papel · 5,8 kg",    t: "07:18" },
+          { sw: "sw-vidro",    n: "R. das Flores, 142", m: "vidro · 2,1 kg",    t: "07:12" },
+          { sw: "sw-organico", n: "R. das Flores, 136", m: "orgânico · 1,4 kg", t: "07:05" },
+        ].map((it, i) => (
+          <div key={i} className="wf-list-item">
+            <span className={`swatch ${it.sw}`} style={{ width: 28, height: 28, borderRadius: 6, border: "1.5px solid var(--rule)" }}></span>
+            <div className="body">
+              <div className="title">{it.n}</div>
+              <div className="meta">{it.m}</div>
+            </div>
+            <div className="meta tiny">{it.t}</div>
+          </div>
+        ))}
+      </div>
+
+      <div className="wf-h">06:30 — 07:00<span className="rule"></span></div>
+      <div className="wf-list">
+        {[
+          { sw: "sw-papel", n: "R. dos Lírios, 88",  m: "papel · 4,5 kg", t: "06:52" },
+          { sw: "sw-metal", n: "R. dos Lírios, 92",  m: "metal · 0,8 kg", t: "06:44" },
+        ].map((it, i) => (
+          <div key={i} className="wf-list-item">
+            <span className={`swatch ${it.sw}`} style={{ width: 28, height: 28, borderRadius: 6, border: "1.5px solid var(--rule)" }}></span>
+            <div className="body">
+              <div className="title">{it.n}</div>
+              <div className="meta">{it.m}</div>
+            </div>
+            <div className="meta tiny">{it.t}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <BottomNav active="hist" />
+  </div>
+);
+
+const HistB = () => (
+  <div className="wf-screen">
+    <Status />
+    <AppBar title="Detalhe da coleta" sub="#A8F2-0142" back />
+    <div className="wf-body">
+      <div className="wf-card accent">
+        <div className="row between">
+          <div>
+            <div className="small bold muted">23/04 · 07h28</div>
+            <div className="hand bold" style={{ fontSize: 17 }}>Rua das Flores, 168</div>
+            <div className="small muted">imóvel nº 168</div>
+          </div>
+          <div className="wf-chip dot on">sincronizado</div>
+        </div>
+      </div>
+
+      <div className="wf-card">
+        <div className="small bold muted">Material</div>
+        <div className="row between" style={{ marginTop: 4 }}>
+          <div className="row" style={{ gap: 8 }}>
+            <span className="swatch sw-plastico" style={{ width: 22, height: 22, border: "1.5px solid var(--rule)", borderRadius: 4, display: "inline-block" }}></span>
+            <span className="hand bold">Plástico · 3,2 kg</span>
+          </div>
+          <span className="hand bold" style={{ color: "var(--accent-ink)" }}>+4,8 pts</span>
+        </div>
+      </div>
+
+      <div className="wf-ph" style={{ height: 140 }}>foto anexada</div>
+
+      <div className="wf-card soft">
+        <div className="row between small"><span>Agente</span><span>Marcos Silva</span></div>
+        <div className="row between small"><span>Local (GPS)</span><span>registrado</span></div>
+        <div className="row between small"><span>Pesagem</span><span>manual</span></div>
+        <div className="row between small"><span>Código</span><span>#a8f2-0142</span></div>
+      </div>
+
+      <button className="wf-btn full" style={{ borderColor: "var(--warn)" }}>⚠  abrir contestação</button>
+      <button className="wf-btn ghost full">corrigir registro</button>
+    </div>
+  </div>
+);
+
+// ─────────────────────────────────────────────────────────────
+// 09 · SINCRONIZAÇÃO offline-first
+// ─────────────────────────────────────────────────────────────
+
+const SyncA = () => (
+  <div className="wf-screen">
+    <Status />
+    <Banner kind="warn">offline · 5 coletas aguardando envio</Banner>
+    <AppBar title="Sincronização" sub="conexão indisponível" back />
+    <div className="wf-body">
+      <div className="wf-card">
+        <div className="row between">
+          <div className="small bold muted">Aguardando envio</div>
+          <div className="hand bold" style={{ fontSize: 24 }}>5</div>
+        </div>
+        <div style={{ height: 6, background: "var(--hair-2)", borderRadius: 3, marginTop: 8, overflow: "hidden" }}>
+          <div style={{ width: "0%", height: "100%", background: "var(--warn)" }}></div>
+        </div>
+        <div className="small muted" style={{ marginTop: 4 }}>O envio acontece quando voltar a internet.</div>
+      </div>
+
+      <div className="wf-h">Pendentes<span className="rule"></span></div>
+      <div className="wf-list">
+        {[
+          { n: "R. das Flores, 168", m: "plástico 3,2 kg", t: "07:28", st: "queue" },
+          { n: "R. das Flores, 156", m: "papel 5,8 kg",    t: "07:18", st: "queue" },
+          { n: "R. das Flores, 142", m: "vidro 2,1 kg",    t: "07:12", st: "queue" },
+          { n: "R. dos Lírios, 88",  m: "papel 4,5 kg",    t: "06:52", st: "err" },
+          { n: "R. dos Lírios, 92",  m: "metal 0,8 kg",    t: "06:44", st: "queue" },
+        ].map((it,i) => (
+          <div key={i} className="wf-list-item">
+            <span className={`num ${it.st === "err" ? "" : "next"}`} style={it.st === "err" ? { borderColor: "var(--warn)", color: "var(--warn)" } : {}}>
+              {it.st === "err" ? "!" : "↑"}
+            </span>
+            <div className="body">
+              <div className="title">{it.n}</div>
+              <div className="meta">{it.m} · {it.t}</div>
+            </div>
+            {it.st === "err" && <span className="wf-chip warn tiny">erro</span>}
+          </div>
+        ))}
+      </div>
+
+      <button className="wf-btn primary full">↻  Tentar sincronizar agora</button>
+
+      <div className="wf-card soft">
+        <div className="small bold muted">Salvo no celular</div>
+        <div className="row between small" style={{ marginTop: 4 }}><span>Coletas guardadas</span><span>247</span></div>
+        <div className="row between small"><span>Fotos pendentes</span><span>3 · 4,2 MB</span></div>
+        <div className="row between small"><span>Último envio</span><span>06h31</span></div>
+      </div>
+    </div>
+    <BottomNav active="perfil" />
+  </div>
+);
+
+const SyncB = () => (
+  <div className="wf-screen">
+    <Status />
+    <Banner kind="ok">online · sincronizando 5/5</Banner>
+    <AppBar title="Sincronização" sub="enviando dados" back />
+    <div className="wf-body">
+      <div className="wf-card accent">
+        <div className="row between">
+          <div className="small bold muted">Enviando...</div>
+          <div className="hand bold">3 de 5</div>
+        </div>
+        <div style={{ height: 8, background: "var(--paper)", borderRadius: 4, marginTop: 10, overflow: "hidden", border: "1.5px solid var(--rule)" }}>
+          <div style={{ width: "60%", height: "100%", background: "var(--accent-ink)" }}></div>
+        </div>
+        <div className="small muted" style={{ marginTop: 6 }}>cerca de 12s restantes</div>
+      </div>
+
+      <div className="wf-list">
+        {[
+          { n: "R. das Flores, 168", st: "ok" },
+          { n: "R. das Flores, 156", st: "ok" },
+          { n: "R. das Flores, 142", st: "ok" },
+          { n: "R. dos Lírios, 88",  st: "now" },
+          { n: "R. dos Lírios, 92",  st: "wait" },
+        ].map((it,i) => (
+          <div key={i} className="wf-list-item">
+            <span className={`num ${it.st === "ok" ? "done" : it.st === "now" ? "next" : ""}`}>
+              {it.st === "ok" ? "✓" : it.st === "now" ? "↑" : "·"}
+            </span>
+            <div className="body">
+              <div className="title">{it.n}</div>
+              <div className="meta">
+                {it.st === "ok" ? "enviado" : it.st === "now" ? "enviando..." : "aguardando"}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <hr className="wf-hr" />
+      <div className="row between small muted">
+        <span>Versão do app v0.1</span>
+        <span>Coleta Premiada</span>
+      </div>
+    </div>
+    <BottomNav active="perfil" />
+  </div>
+);
+
+Object.assign(window, { HistA, HistB, SyncA, SyncB });
+  </script>
+
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <!-- APP ROOT — monta o canvas com todas as seções                 -->
+  <!-- ───────────────────────────────────────────────────────────── -->
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect } = React;
+
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "dark": false,
+      "offline": false
+    }/*EDITMODE-END*/;
+
+    // Screen wrapper — applies dark / offline overlay tweaks at the artboard level
+    const Frame = ({ tweaks, children, w = 360, h = 740 }) => (
+      <div
+        className={tweaks.dark ? "wf-dark" : ""}
+        data-screen-label={undefined}
+        style={{ width: w, height: h }}
+      >
+        {children}
+      </div>
+    );
+
+    function App() {
+      const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+      const dark = !!tweaks.dark;
+      const offline = !!tweaks.offline;
+
+      // Apply dark mode globally to the page background too
+      useEffect(() => {
+        document.body.style.background = dark ? "#262420" : "#ece8de";
+      }, [dark]);
+
+      const ART_W = 360;
+      const ART_H = 740;
+
+      // Wrap each screen so the offline tweak swaps the connection chip / banner
+      // by toggling a body class — easier: pass via context or simply re-render.
+      // We just style the page; visual tweaks are demonstrative.
+      return (
+        <div className={dark ? "wf-dark" : ""}>
+          <div className="cover" style={{ color: dark ? "#e6e3da" : "#2a2a2a" }}>
+            <div className="meta">Coleta Premiada · Wireframe v0.1</div>
+            <h1>App do Coletor — fluxo de campo</h1>
+            <p>
+              Wireframes do aplicativo mobile usado pelos agentes de coleta em
+              campo. Tipografia Atkinson Hyperlegible (alta legibilidade), botões
+              grandes, ícones acompanhando texto e linguagem direta — pensado
+              para uso por agentes com qualquer nível de escolaridade, ao sol,
+              de luva, com pressa.
+            </p>
+            <p style={{ opacity: 0.75 }}>
+              Cobre login, painel do dia, navegação na rota, identificação do
+              imóvel pelo número do carnê de IPTU, registro de pesagem por
+              material, foto opcional, confirmação e funcionamento offline.
+              Cada etapa tem variações lado a lado — clique em qualquer
+              wireframe para ampliar.
+            </p>
+            <div className="legend">
+              <span>verde = ação principal / feito</span>
+              <span>laranja = atenção</span>
+              <span>tracejado = imagem real</span>
+            </div>
+          </div>
+
+          <DesignCanvas>
+            {/* 01 LOGIN */}
+            <DCSection id="login" title="01 · Login" subtitle="Autenticação do coletor">
+              <DCArtboard id="login-a" label="A · matrícula + senha" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><LoginA /></Frame>
+              </DCArtboard>
+              {/*<DCArtboard id="login-b" label="B · com leitor de crachá" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><LoginB/></Frame>
+              </DCArtboard>*/}
+            </DCSection>
+
+            {/* 02 HOME */}
+            <DCSection id="home" title="02 · Home / Dashboard" subtitle="O que fazer agora">
+              <DCArtboard id="home-a" label="A · cards + lista" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><HomeA /></Frame>
+              </DCArtboard>
+              <DCArtboard id="home-b" label="B · progresso dominante" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><HomeB /></Frame>
+              </DCArtboard>
+              <DCArtboard id="home-c" label="C · mapa + chips" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><HomeC /></Frame>
+              </DCArtboard>
+            </DCSection>
+
+            {/* 03 ROTA */}
+            <DCSection id="rota" title="03 · Rota / Lista" subtitle="Imóveis a visitar">
+              <DCArtboard id="rota-a" label="A · lista completa com filtros" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><RotaA /></Frame>
+              </DCArtboard>
+              <DCArtboard id="rota-b" label="B · próximos (foco no agora)" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><RotaB /></Frame>
+              </DCArtboard>
+            </DCSection>
+
+            {/* 04 IDENTIFICAR */}
+            <DCSection id="ident" title="04 · Identificar imóvel" subtitle="Passo 1/4 — inscrição imobiliária">
+              {/* <DCArtboard id="ident-a" label="A · digitar inscrição" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><IdentA/></Frame>
+              </DCArtboard> */}
+              <DCArtboard id="ident-b" label="B · após buscar" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><IdentB /></Frame>
+              </DCArtboard>
+              <DCArtboard id="ident-c" label="C · seletor de método" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><IdentC /></Frame>
+              </DCArtboard>
+            </DCSection>
+
+            {/* 05 PESAGEM */}
+            <DCSection id="peso" title="05 · Registro de pesagem" subtitle="Passo 2/4 — material + peso">
+              <DCArtboard id="peso-a" label="A · lista de materiais" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><PesoA /></Frame>
+              </DCArtboard>
+              <DCArtboard id="peso-b" label="B · chips + numpad" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><PesoB /></Frame>
+              </DCArtboard>
+              <DCArtboard id="peso-c" label="C · múltiplos materiais" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><PesoC /></Frame>
+              </DCArtboard>
+            </DCSection>
+
+            {/* 06 FOTO */}
+            <DCSection id="foto" title="06 · Captura de evidência" subtitle="Passo 3/4 — foto opcional">
+              <DCArtboard id="foto-a" label="A · viewfinder de câmera" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><FotoA /></Frame>
+              </DCArtboard>
+              <DCArtboard id="foto-b" label="B · revisão + observação" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><FotoB /></Frame>
+              </DCArtboard>
+            </DCSection>
+
+            {/* 07 CONFIRMAÇÃO */}
+            <DCSection id="conf" title="07 · Confirmação" subtitle="Passo 4/4 — resumo da coleta">
+              <DCArtboard id="conf-a" label="A · resumo detalhado" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><ConfA /></Frame>
+              </DCArtboard>
+              <DCArtboard id="conf-b" label="B · sucesso celebrado" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><ConfB /></Frame>
+              </DCArtboard>
+            </DCSection>
+
+            {/* 08 HISTÓRICO */}
+            <DCSection id="hist" title="08 · Histórico do dia" subtitle="Conferência e auditoria">
+              <DCArtboard id="hist-a" label="A · agrupado por hora" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><HistA /></Frame>
+              </DCArtboard>
+              <DCArtboard id="hist-b" label="B · detalhe + contestação" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><HistB /></Frame>
+              </DCArtboard>
+            </DCSection>
+
+            {/* 09 SINCRONIZAÇÃO */}
+            <DCSection id="sync" title="09 · Sincronização" subtitle="Offline-first (RNF04)">
+              <DCArtboard id="sync-a" label="A · offline · fila de envio" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><SyncA /></Frame>
+              </DCArtboard>
+              <DCArtboard id="sync-b" label="B · online · enviando" width={ART_W} height={ART_H}>
+                <Frame tweaks={tweaks}><SyncB /></Frame>
+              </DCArtboard>
+            </DCSection>
+          </DesignCanvas>
+
+          {/* Tweaks panel */}
+          <TweaksPanel title="Tweaks">
+            <TweakSection title="Apresentação">
+              <TweakToggle
+                label="Modo escuro"
+                value={dark}
+                onChange={(v) => setTweak("dark", v)}
+              />
+              <TweakToggle
+                label="Estado offline"
+                hint="(visual demonstrativo nas telas de sincronização)"
+                value={offline}
+                onChange={(v) => setTweak("offline", v)}
+              />
+            </TweakSection>
+            <TweakSection title="Próximos passos">
+              <div style={{ fontSize: 12, color: "#666", lineHeight: 1.4 }}>
+                Cobrir adesão, contestação, perfil/configurações, modo balança Bluetooth.
+                Integração com QR Code e busca por endereço (variações já esboçadas em 04-C).
+              </div>
+            </TweakSection>
+          </TweaksPanel>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  
+  </script>
+</body>
+</html>
