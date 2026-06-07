@@ -1,5 +1,4 @@
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/constants/theme';
 import { AppBar } from '@/components/ui/AppBar';
@@ -27,14 +26,8 @@ export default function DetalheScreen() {
         </Card>
 
         <Card>
-          <Text style={s.cardSectionLabel}>Material</Text>
-          <View style={[s.row, { marginTop: 4, justifyContent: 'space-between' }]}>
-            <View style={s.row}>
-              <View style={[s.swatch, { backgroundColor: '#cfd9e4' }]} />
-              <Text style={s.materialName}>Plástico · 3,2 kg</Text>
-            </View>
-            <Text style={s.points}>+4,8 pts</Text>
-          </View>
+          <Text style={s.cardSectionLabel}>Peso</Text>
+          <Text style={s.weightValue}>3,2 kg</Text>
         </Card>
 
         {/* Foto placeholder */}
@@ -74,20 +67,11 @@ const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.paper },
   body: { padding: 16, gap: 14, paddingBottom: 24 },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dateText: { fontSize: 13, fontWeight: '700', color: colors.ink3 },
   address: { fontWeight: '700', fontSize: 17, color: colors.ink, marginTop: 2 },
   muted: { fontSize: 13, color: colors.ink3, marginTop: 2 },
   cardSectionLabel: { fontSize: 12, fontWeight: '700', color: colors.ink3, marginBottom: 4 },
-  swatch: {
-    width: 22,
-    height: 22,
-    borderRadius: 4,
-    borderWidth: 1.5,
-    borderColor: colors.ink,
-  },
-  materialName: { fontWeight: '700', fontSize: 15, color: colors.ink },
-  points: { fontWeight: '700', fontSize: 16, color: colors.accentInk },
+  weightValue: { fontWeight: '700', fontSize: 22, color: colors.ink, marginTop: 4 },
   photoPlaceholder: {
     height: 140,
     borderWidth: 1.5,

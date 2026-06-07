@@ -24,23 +24,8 @@ export default function ConfirmarScreen() {
         </Card>
 
         <Card>
-          <Text style={s.cardSectionLabel}>Material e peso</Text>
-          <View style={[s.rowBetween, { marginTop: 4 }]}>
-            <View style={s.row}>
-              <View style={[s.swatch, { backgroundColor: '#cfd9e4' }]} />
-              <Text style={s.materialName}>Plástico</Text>
-            </View>
-            <Text style={s.weightValue}>3,2 kg</Text>
-          </View>
-          <View style={s.divider} />
-          <View style={s.rowBetween}>
-            <Text style={s.muted}>Pontuação</Text>
-            <Text style={s.muted}>1,5 ponto por kg</Text>
-          </View>
-          <View style={[s.rowBetween, { marginTop: 4 }]}>
-            <Text style={s.boldLabel}>Pontos</Text>
-            <Text style={s.pointsValue}>+ 4,8 pontos</Text>
-          </View>
+          <Text style={s.cardSectionLabel}>Peso</Text>
+          <Text style={s.weightValue}>3,2 kg</Text>
         </Card>
 
         <Card variant="soft">
@@ -80,17 +65,5 @@ const s = StyleSheet.create({
   address: { fontWeight: '700', fontSize: 17, color: colors.ink },
   muted: { fontSize: 13, color: colors.ink3, marginTop: 2 },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  swatch: {
-    width: 18,
-    height: 18,
-    borderRadius: 4,
-    borderWidth: 1.5,
-    borderColor: colors.ink,
-  },
-  materialName: { fontWeight: '700', fontSize: 15, color: colors.ink },
-  weightValue: { fontWeight: '700', fontSize: 17, color: colors.ink },
-  divider: { height: 1, backgroundColor: colors.hair, marginVertical: 10 },
-  boldLabel: { fontWeight: '700', fontSize: 15, color: colors.ink },
-  pointsValue: { fontWeight: '700', fontSize: 18, color: colors.accentInk },
+  weightValue: { fontWeight: '700', fontSize: 22, color: colors.ink, marginTop: 4 },
 });

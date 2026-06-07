@@ -28,7 +28,7 @@ export default function PerfilScreen() {
 
         {/* Turno de hoje */}
         <Card variant="soft">
-          <Text style={s.sectionLabel}>Hoje · Rota R-12</Text>
+          <Text style={s.sectionLabel}>Hoje</Text>
           <View style={s.kpiRow}>
             <View style={s.kpi}>
               <Text style={s.kpiValue}>14</Text>
@@ -37,10 +37,6 @@ export default function PerfilScreen() {
             <View style={s.kpi}>
               <Text style={s.kpiValue}>87,4</Text>
               <Text style={s.kpiLabel}>kg</Text>
-            </View>
-            <View style={s.kpi}>
-              <Text style={s.kpiValue}>102</Text>
-              <Text style={s.kpiLabel}>pontos</Text>
             </View>
           </View>
         </Card>
@@ -59,16 +55,6 @@ export default function PerfilScreen() {
             </View>
           </Card>
         </TouchableOpacity>
-
-        <Card style={s.menuItem}>
-          <View style={s.rowBetween}>
-            <View>
-              <Text style={s.menuTitle}>Rota de hoje</Text>
-              <Text style={s.menuSub}>R-12 · Vila Nova · 48 imóveis</Text>
-            </View>
-            <Text style={s.arrow}>›</Text>
-          </View>
-        </Card>
 
         <Card style={s.menuItem}>
           <View style={s.rowBetween}>

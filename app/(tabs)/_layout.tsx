@@ -32,7 +32,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon glyph="▦" label="Rota" active={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon glyph="⌂" label="Início" active={focused} />,
         }}
       />
       <Tabs.Screen

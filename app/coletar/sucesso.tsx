@@ -28,8 +28,8 @@ export default function SucessoScreen() {
           </View>
           <View style={s.divider} />
           <View style={s.rowBetween}>
-            <Text style={s.rowLabel}>Plástico</Text>
-            <Text style={s.rowValue}>3,2 kg · +4,8 pontos</Text>
+            <Text style={s.rowLabel}>Peso</Text>
+            <Text style={s.rowValue}>3,2 kg</Text>
           </View>
         </Card>
 

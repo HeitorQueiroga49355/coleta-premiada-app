@@ -7,24 +7,16 @@ import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 
-const MATERIAL_COLORS: Record<string, string> = {
-  plastico: '#cfd9e4',
-  papel: '#e9e3d0',
-  vidro: '#cfe1d7',
-  metal: '#d8d6d0',
-  organico: '#d9d0bd',
-};
-
 const morning = [
-  { mat: 'plastico', n: 'R. das Flores, 168', m: 'plástico · 3,2 kg', t: '07:28' },
-  { mat: 'papel',    n: 'R. das Flores, 156', m: 'papel · 5,8 kg',    t: '07:18' },
-  { mat: 'vidro',    n: 'R. das Flores, 142', m: 'vidro · 2,1 kg',    t: '07:12' },
-  { mat: 'organico', n: 'R. das Flores, 136', m: 'orgânico · 1,4 kg', t: '07:05' },
+  { n: 'R. das Flores, 168', m: '3,2 kg', t: '07:28' },
+  { n: 'R. das Flores, 156', m: '5,8 kg', t: '07:18' },
+  { n: 'R. das Flores, 142', m: '2,1 kg', t: '07:12' },
+  { n: 'R. das Flores, 136', m: '1,4 kg', t: '07:05' },
 ];
 
 const early = [
-  { mat: 'papel', n: 'R. dos Lírios, 88', m: 'papel · 4,5 kg', t: '06:52' },
-  { mat: 'metal', n: 'R. dos Lírios, 92', m: 'metal · 0,8 kg', t: '06:44' },
+  { n: 'R. dos Lírios, 88', m: '4,5 kg', t: '06:52' },
+  { n: 'R. dos Lírios, 92', m: '0,8 kg', t: '06:44' },
 ];
 
 export default function HistoricoScreen() {
@@ -48,16 +40,10 @@ export default function HistoricoScreen() {
           </View>
         </ScrollView>
 
-        <View style={s.row}>
-          <Card style={[s.kpiCard, { flex: 1 }]}>
-            <Text style={s.cardLabel}>total</Text>
-            <Text style={s.cardValue}>87,4<Text style={s.unit}> kg</Text></Text>
-          </Card>
-          <Card style={[s.kpiCard, { flex: 1 }]}>
-            <Text style={s.cardLabel}>pontos</Text>
-            <Text style={s.cardValue}>102</Text>
-          </Card>
-        </View>
+        <Card style={s.kpiCard}>
+          <Text style={s.cardLabel}>total</Text>
+          <Text style={s.cardValue}>87,4<Text style={s.unit}> kg</Text></Text>
+        </Card>
 
         <SectionHeader>07:00 — 08:00</SectionHeader>
         <Card style={{ padding: 0 }}>
@@ -67,7 +53,6 @@ export default function HistoricoScreen() {
               style={[s.listItem, i < morning.length - 1 && s.listItemBorder]}
               onPress={() => router.push('/historico/detalhe')}
             >
-              <View style={[s.swatch, { backgroundColor: MATERIAL_COLORS[it.mat] }]} />
               <View style={{ flex: 1 }}>
                 <Text style={s.listTitle}>{it.n}</Text>
                 <Text style={s.listMeta}>{it.m}</Text>
@@ -85,7 +70,6 @@ export default function HistoricoScreen() {
               style={[s.listItem, i < early.length - 1 && s.listItemBorder]}
               onPress={() => router.push('/historico/detalhe')}
             >
-              <View style={[s.swatch, { backgroundColor: MATERIAL_COLORS[it.mat] }]} />
               <View style={{ flex: 1 }}>
                 <Text style={s.listTitle}>{it.n}</Text>
                 <Text style={s.listMeta}>{it.m}</Text>
@@ -105,7 +89,6 @@ const s = StyleSheet.create({
   searchIcon: { fontSize: 20, color: colors.ink3 },
   chipRow: { marginHorizontal: -16 },
   chipRowInner: { flexDirection: 'row', gap: 6, paddingHorizontal: 16, paddingVertical: 2 },
-  row: { flexDirection: 'row', gap: 8 },
   kpiCard: { padding: 12 },
   cardLabel: { fontSize: 12, color: colors.ink3, fontWeight: '600', marginBottom: 4 },
   cardValue: { fontWeight: '700', fontSize: 26, lineHeight: 28, color: colors.ink },
@@ -120,13 +103,6 @@ const s = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.hair2,
     borderStyle: 'dashed',
-  },
-  swatch: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
-    borderWidth: 1.5,
-    borderColor: colors.ink,
   },
   listTitle: { fontWeight: '700', fontSize: 16, color: colors.ink },
   listMeta: { fontSize: 13, color: colors.ink3, fontWeight: '500', marginTop: 2 },
