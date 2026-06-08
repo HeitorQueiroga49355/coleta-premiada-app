@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps';
 import { Btn } from '@/components/ui/Btn';
 import * as Location from 'expo-location';
@@ -7,21 +7,25 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/constants/theme';
 import { AppBar } from '@/components/ui/AppBar';
+import { ImovelService, ImovelProximo } from '@/services/ImovelService';
 
-const HOUSES = [
-  { id: '1', address: 'Rua das Flores, 142', lat: -23.5510, lng: -46.6340, dist: 65 },
-  { id: '2', address: 'Rua das Flores, 156', lat: -23.5515, lng: -46.6335, dist: 90 },
-  { id: '3', address: 'Rua das Flores, 168', lat: -23.5520, lng: -46.6328, dist: 140 },
-  { id: '4', address: 'Rua das Flores, 180', lat: -23.5524, lng: -46.6320, dist: 210 },
-  { id: '5', address: 'Av. Brasil, 530',     lat: -23.5505, lng: -46.6350, dist: 280 },
-  { id: '6', address: 'Av. Brasil, 544',     lat: -23.5500, lng: -46.6355, dist: 340 },
-];
+const imovelService = new ImovelService();
+
+const DEFAULT_REGION = {
+  latitude: -23.5505,
+  longitude: -46.6335,
+  latitudeDelta: 0.008,
+  longitudeDelta: 0.008,
+};
 
 export default function ColetarScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const mapRef = useRef<MapView>(null);
   const [userCoords, setUserCoords] = useState<{ latitude: number; longitude: number } | null>(null);
+  const [imoveis, setImoveis] = useState<ImovelProximo[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -32,9 +36,29 @@ export default function ColetarScreen() {
     })();
   }, []);
 
+  useEffect(() => {
+    if (!userCoords) return;
+    let cancelled = false;
+
+    (async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await imovelService.getProximos(userCoords.latitude, userCoords.longitude);
+        if (!cancelled) setImoveis(data.imoveis);
+      } catch (e: unknown) {
+        if (!cancelled) setError(e instanceof Error ? e.message : 'Erro ao carregar imóveis');
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, [userCoords]);
+
   const region = userCoords
     ? { ...userCoords, latitudeDelta: 0.008, longitudeDelta: 0.008 }
-    : { latitude: HOUSES[0].lat, longitude: HOUSES[0].lng, latitudeDelta: 0.008, longitudeDelta: 0.008 };
+    : DEFAULT_REGION;
 
   return (
     <View style={[s.screen, { paddingTop: insets.top }]}>
@@ -48,34 +72,73 @@ export default function ColetarScreen() {
         showsUserLocation
         showsMyLocationButton={false}
       >
-        {HOUSES.map(h => (
-          <Marker
-            key={h.id}
-            coordinate={{ latitude: h.lat, longitude: h.lng }}
-            pinColor={colors.accentInk}
-            title={h.address}
-          />
-        ))}
+        {imoveis
+          .filter(h => h.location?.coordinates)
+          .map(h => (
+            <Marker
+              key={h.id}
+              coordinate={{
+                latitude: h.location!.coordinates[1],
+                longitude: h.location!.coordinates[0],
+              }}
+              pinColor={h.coletado_hoje ? colors.ink3 : colors.accentInk}
+              title={`${h.logradouro}, ${h.numero}`}
+            />
+          ))}
       </MapView>
 
       <ScrollView style={s.list} contentContainerStyle={s.listContent}>
         <Text style={s.listTitle}>Casas mais próximas</Text>
-        <View style={s.listCard}>
-          {HOUSES.map((h, i) => (
+
+        {loading && (
+          <View style={s.centerState}>
+            <ActivityIndicator color={colors.accentInk} />
+            <Text style={s.stateText}>Buscando imóveis próximos…</Text>
+          </View>
+        )}
+
+        {!loading && error && (
+          <View style={s.centerState}>
+            <Text style={s.errorText}>{error}</Text>
             <TouchableOpacity
-              key={h.id}
-              style={[s.item, i < HOUSES.length - 1 && s.itemBorder]}
-              onPress={() => router.push('/coletar/identificar')}
+              onPress={() => setUserCoords(c => c ? { ...c } : null)}
+              style={s.retryBtn}
             >
-              <View style={s.dot} />
-              <View style={{ flex: 1 }}>
-                <Text style={s.itemAddress}>{h.address}</Text>
-                <Text style={s.itemDist}>{h.dist} m de distância</Text>
-              </View>
-              <Text style={s.arrow}>›</Text>
+              <Text style={s.retryText}>Tentar novamente</Text>
             </TouchableOpacity>
-          ))}
-        </View>
+          </View>
+        )}
+
+        {!loading && !error && !userCoords && (
+          <View style={s.centerState}>
+            <Text style={s.stateText}>Aguardando localização…</Text>
+          </View>
+        )}
+
+        {!loading && !error && userCoords && imoveis.length === 0 && (
+          <View style={s.centerState}>
+            <Text style={s.stateText}>Nenhum imóvel encontrado nas proximidades.</Text>
+          </View>
+        )}
+
+        {!loading && !error && imoveis.length > 0 && (
+          <View style={s.listCard}>
+            {imoveis.map((h, i) => (
+              <TouchableOpacity
+                key={h.id}
+                style={[s.item, i < imoveis.length - 1 && s.itemBorder]}
+                onPress={() => router.push({ pathname: '/coletar/identificar', params: { imovel_id: h.id } })}
+              >
+                <View style={[s.dot, h.coletado_hoje && s.dotDone]} />
+                <View style={{ flex: 1 }}>
+                  <Text style={s.itemAddress}>{h.logradouro}, {h.numero}</Text>
+                  <Text style={s.itemDist}>{Math.round(h.distancia)} m de distância</Text>
+                </View>
+                <Text style={s.arrow}>›</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
 
         <View style={s.actions}>
           <Btn
@@ -128,8 +191,14 @@ const s = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: colors.accent,
   },
+  dotDone: { backgroundColor: colors.ink3 },
   itemAddress: { fontWeight: '700', fontSize: 15, color: colors.ink },
   itemDist: { fontSize: 12, color: colors.ink3, marginTop: 2 },
   arrow: { fontSize: 20, color: colors.ink3 },
   actions: { flexDirection: 'row', gap: 10 },
+  centerState: { alignItems: 'center', gap: 8, paddingVertical: 24 },
+  stateText: { fontSize: 14, color: colors.ink3, textAlign: 'center' },
+  errorText: { fontSize: 14, color: '#c0392b', textAlign: 'center' },
+  retryBtn: { paddingVertical: 8, paddingHorizontal: 16 },
+  retryText: { fontSize: 14, fontWeight: '700', color: colors.accentInk },
 });

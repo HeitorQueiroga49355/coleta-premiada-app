@@ -54,7 +54,7 @@ export default function LoginScreen() {
             onChangeText={v => { setMatricula(v); setErro(null); }}
             placeholder="Digite o número"
             placeholderTextColor={colors.inkSoft}
-            keyboardType="numeric"
+            keyboardType="default"
             autoCapitalize="none"
             returnKeyType="next"
             onSubmitEditing={() => senhaRef.current?.focus()}

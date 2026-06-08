@@ -6,11 +6,13 @@ import { AppBar } from '@/components/ui/AppBar';
 import { Card } from '@/components/ui/Card';
 import { Btn } from '@/components/ui/Btn';
 import { useAuth } from '@/context/AuthContext';
+import { useOfflineStatus } from '@/hooks/useOfflineStatus';
 
 export default function PerfilScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user, logout } = useAuth();
+  const { isOnline, coletasPendentes, mapasCount, refresh } = useOfflineStatus();
 
   const iniciais = user?.nome
     ? user.nome.split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase()
@@ -27,7 +29,6 @@ export default function PerfilScreen() {
           style: 'destructive',
           onPress: async () => {
             await logout();
-            // AuthGuard redireciona para /login automaticamente
           },
         },
       ]
@@ -52,6 +53,14 @@ export default function PerfilScreen() {
           </View>
         </View>
 
+        {/* Status de conectividade */}
+        <View style={[s.connectivityBadge, isOnline ? s.badgeOnline : s.badgeOffline]}>
+          <View style={[s.dot, isOnline ? s.dotOnline : s.dotOffline]} />
+          <Text style={[s.badgeText, isOnline ? s.badgeTextOnline : s.badgeTextOffline]}>
+            {isOnline ? 'Online' : 'Sem conexão — modo offline'}
+          </Text>
+        </View>
+
         {/* Turno de hoje — ainda mockado */}
         <Card variant="soft">
           <Text style={s.sectionLabel}>Hoje</Text>
@@ -67,20 +76,41 @@ export default function PerfilScreen() {
           </View>
         </Card>
 
-        {/* Acesso rápido */}
-        <TouchableOpacity onPress={() => router.push('/sincronizacao')}>
+        {/* Sincronização offline */}
+        <TouchableOpacity onPress={() => { refresh(); router.push('/sincronizacao'); }}>
           <Card style={s.menuItem}>
             <View style={s.rowBetween}>
               <View>
                 <Text style={s.menuTitle}>Sincronização</Text>
-                <Text style={s.menuSub}>5 coletas aguardando envio</Text>
+                <Text style={s.menuSub}>
+                  {coletasPendentes === 0
+                    ? 'Tudo sincronizado'
+                    : `${coletasPendentes} coleta${coletasPendentes > 1 ? 's' : ''} aguardando envio`}
+                </Text>
               </View>
-              <View style={s.warnBadge}>
-                <Text style={s.warnBadgeText}>5</Text>
-              </View>
+              {coletasPendentes > 0 && (
+                <View style={s.warnBadge}>
+                  <Text style={s.warnBadgeText}>{coletasPendentes}</Text>
+                </View>
+              )}
             </View>
           </Card>
         </TouchableOpacity>
+
+        {/* Mapas offline */}
+        <Card style={s.menuItem}>
+          <View style={s.rowBetween}>
+            <View>
+              <Text style={s.menuTitle}>Mapas offline</Text>
+              <Text style={s.menuSub}>
+                {mapasCount === 0
+                  ? 'Nenhum mapa baixado'
+                  : `${mapasCount} mapa${mapasCount > 1 ? 's' : ''} disponível${mapasCount > 1 ? 'is' : ''} offline`}
+              </Text>
+            </View>
+            <Text style={s.arrow}>›</Text>
+          </View>
+        </Card>
 
         <Card style={s.menuItem}>
           <View style={s.rowBetween}>
@@ -117,6 +147,23 @@ const s = StyleSheet.create({
   avatarText: { fontWeight: '700', fontSize: 24, color: colors.accentInk },
   name: { fontWeight: '700', fontSize: 18, color: colors.ink },
   muted: { fontSize: 13, color: colors.ink3, marginTop: 2 },
+  connectivityBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+  },
+  badgeOnline: { backgroundColor: colors.accentSoft, borderColor: colors.accent },
+  badgeOffline: { backgroundColor: colors.warnSoft, borderColor: colors.warn },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  dotOnline: { backgroundColor: colors.accent },
+  dotOffline: { backgroundColor: colors.warn },
+  badgeText: { fontSize: 13, fontWeight: '600' },
+  badgeTextOnline: { color: colors.accentInk },
+  badgeTextOffline: { color: colors.warn },
   sectionLabel: { fontSize: 12, color: colors.ink3, fontWeight: '600', marginBottom: 12 },
   kpiRow: { flexDirection: 'row', justifyContent: 'space-around' },
   kpi: { alignItems: 'center' },

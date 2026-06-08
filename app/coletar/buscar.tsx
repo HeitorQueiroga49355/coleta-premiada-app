@@ -1,30 +1,49 @@
 import { useState } from 'react';
 import {
   View, Text, ScrollView, StyleSheet,
-  TextInput, TouchableOpacity,
+  TextInput, TouchableOpacity, ActivityIndicator,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/constants/theme';
 import { AppBar } from '@/components/ui/AppBar';
 import { Btn } from '@/components/ui/Btn';
-import { Card } from '@/components/ui/Card';
+import { ImovelService, ImovelBuscarItem } from '@/services/ImovelService';
 
-const MOCK_RESULTS = [
-  { id: '1', address: 'Rua das Flores, 168', neighborhood: 'Vila Nova' },
-  { id: '2', address: 'Rua das Flores, 180', neighborhood: 'Vila Nova' },
-];
+const imovelService = new ImovelService();
 
 export default function BuscarScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [rua, setRua] = useState('');
   const [numero, setNumero] = useState('');
+  const [results, setResults] = useState<ImovelBuscarItem[]>([]);
   const [searched, setSearched] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSearch() {
-    if (!rua.trim()) return;
-    setSearched(true);
+  async function handleSearch() {
+    const ruaTrim = rua.trim();
+    if (!ruaTrim) return;
+
+    setLoading(true);
+    setError(null);
+    setSearched(false);
+
+    try {
+      const data = await imovelService.buscarPorEndereco(ruaTrim);
+      let imoveis = data.imoveis;
+      const numeroTrim = numero.trim();
+      if (numeroTrim) {
+        imoveis = imoveis.filter(i => i.numero_endereco === numeroTrim);
+      }
+      setResults(imoveis);
+      setSearched(true);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Erro ao buscar imóveis');
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -41,6 +60,7 @@ export default function BuscarScreen() {
             value={rua}
             onChangeText={setRua}
             returnKeyType="next"
+            autoCapitalize="words"
           />
         </View>
 
@@ -62,27 +82,42 @@ export default function BuscarScreen() {
           Pesquisar
         </Btn>
 
-        {searched && (
+        {loading && (
+          <View style={s.centerState}>
+            <ActivityIndicator color={colors.accentInk} />
+            <Text style={s.stateText}>Buscando…</Text>
+          </View>
+        )}
+
+        {!loading && error && (
+          <Text style={s.errorText}>{error}</Text>
+        )}
+
+        {!loading && !error && searched && (
           <>
             <Text style={s.resultsLabel}>
-              {MOCK_RESULTS.length} resultado{MOCK_RESULTS.length !== 1 ? 's' : ''} encontrado{MOCK_RESULTS.length !== 1 ? 's' : ''}
+              {results.length} resultado{results.length !== 1 ? 's' : ''} encontrado{results.length !== 1 ? 's' : ''}
             </Text>
 
-            <View style={s.listCard}>
-              {MOCK_RESULTS.map((r, i) => (
-                <TouchableOpacity
-                  key={r.id}
-                  style={[s.item, i < MOCK_RESULTS.length - 1 && s.itemBorder]}
-                  onPress={() => router.push('/coletar/identificar')}
-                >
-                  <View style={{ flex: 1 }}>
-                    <Text style={s.itemAddress}>{r.address}</Text>
-                    <Text style={s.itemSub}>{r.neighborhood}</Text>
-                  </View>
-                  <Text style={s.arrow}>›</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
+            {results.length === 0 ? (
+              <Text style={s.stateText}>Nenhum imóvel encontrado para este endereço.</Text>
+            ) : (
+              <View style={s.listCard}>
+                {results.map((r, i) => (
+                  <TouchableOpacity
+                    key={r.id}
+                    style={[s.item, i < results.length - 1 && s.itemBorder]}
+                    onPress={() => router.push({ pathname: '/coletar/identificar', params: { imovel_id: r.id } })}
+                  >
+                    <View style={{ flex: 1 }}>
+                      <Text style={s.itemAddress}>{r.endereco}</Text>
+                      <Text style={s.itemSub}>{r.bairro}</Text>
+                    </View>
+                    <Text style={s.arrow}>›</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
           </>
         )}
       </ScrollView>
@@ -128,4 +163,7 @@ const s = StyleSheet.create({
   itemAddress: { fontWeight: '700', fontSize: 15, color: colors.ink },
   itemSub: { fontSize: 12, color: colors.ink3, marginTop: 2 },
   arrow: { fontSize: 20, color: colors.ink3 },
+  centerState: { alignItems: 'center', gap: 8, paddingVertical: 16 },
+  stateText: { fontSize: 14, color: colors.ink3, textAlign: 'center' },
+  errorText: { fontSize: 14, color: '#c0392b', textAlign: 'center' },
 });

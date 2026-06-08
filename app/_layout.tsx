@@ -5,6 +5,7 @@ import { View, ActivityIndicator } from 'react-native';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { ServicesProvider } from '@/context/ServicesContext';
 import { colors } from '@/constants/theme';
+import { initDatabase } from '@/services/database/db';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -49,6 +50,10 @@ function AuthGuard() {
 }
 
 export default function RootLayout() {
+  useEffect(() => {
+    initDatabase().catch(console.error);
+  }, []);
+
   return (
     <ServicesProvider>
       <AuthProvider>
