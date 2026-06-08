@@ -1,14 +1,38 @@
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/constants/theme';
 import { AppBar } from '@/components/ui/AppBar';
 import { Card } from '@/components/ui/Card';
 import { Btn } from '@/components/ui/Btn';
+import { useAuth } from '@/context/AuthContext';
 
 export default function PerfilScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { user, logout } = useAuth();
+
+  const iniciais = user?.nome
+    ? user.nome.split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase()
+    : '?';
+
+  const handleLogout = () => {
+    Alert.alert(
+      'Sair do aplicativo',
+      'Deseja encerrar sua sessão?',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Sair',
+          style: 'destructive',
+          onPress: async () => {
+            await logout();
+            // AuthGuard redireciona para /login automaticamente
+          },
+        },
+      ]
+    );
+  };
 
   return (
     <View style={[s.screen, { paddingTop: insets.top }]}>
@@ -17,16 +41,18 @@ export default function PerfilScreen() {
         {/* Avatar + nome */}
         <View style={s.avatarRow}>
           <View style={s.avatar}>
-            <Text style={s.avatarText}>M</Text>
+            <Text style={s.avatarText}>{iniciais}</Text>
           </View>
           <View>
-            <Text style={s.name}>Marcos Silva</Text>
-            <Text style={s.muted}>Matrícula 00847</Text>
-            <Text style={s.muted}>Agente de coleta · Vila Nova</Text>
+            <Text style={s.name}>{user?.nome ?? '—'}</Text>
+            <Text style={s.muted}>Matrícula {user?.matricula ?? '—'}</Text>
+            <Text style={s.muted}>
+              {user?.cargo ?? 'Agente de coleta'}{user?.zona ? ` · ${user.zona}` : ''}
+            </Text>
           </View>
         </View>
 
-        {/* Turno de hoje */}
+        {/* Turno de hoje — ainda mockado */}
         <Card variant="soft">
           <Text style={s.sectionLabel}>Hoje</Text>
           <View style={s.kpiRow}>
@@ -66,7 +92,7 @@ export default function PerfilScreen() {
           </View>
         </Card>
 
-        <Btn variant="ghost" onPress={() => router.replace('/login')}>
+        <Btn variant="ghost" onPress={handleLogout}>
           Sair do aplicativo
         </Btn>
       </ScrollView>

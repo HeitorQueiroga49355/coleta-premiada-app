@@ -1,10 +1,38 @@
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useState, useRef } from 'react';
+import {
+  View, Text, ScrollView, StyleSheet,
+  TextInput, TouchableOpacity, ActivityIndicator,
+} from 'react-native';
 import { colors } from '@/constants/theme';
-import { Btn } from '@/components/ui/Btn';
+import { useAuth } from '@/context/AuthContext';
 
 export default function LoginScreen() {
-  const router = useRouter();
+  const { login } = useAuth();
+
+  const [matricula, setMatricula] = useState('');
+  const [senha, setSenha] = useState('');
+  const [mostrarSenha, setMostrarSenha] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+
+  const senhaRef = useRef<TextInput>(null);
+
+  const handleLogin = async () => {
+    if (!matricula.trim() || !senha) {
+      setErro('Preencha a matrícula e a senha.');
+      return;
+    }
+    setErro(null);
+    setLoading(true);
+    try {
+      await login(matricula.trim(), senha);
+      // AuthGuard redireciona automaticamente após token ser definido
+    } catch (e: unknown) {
+      setErro(e instanceof Error ? e.message : 'Erro ao entrar. Tente novamente.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={s.screen}>
@@ -20,27 +48,58 @@ export default function LoginScreen() {
 
         <View style={s.field}>
           <Text style={s.fieldLabel}>Sua matrícula</Text>
-          <View style={s.input}>
-            <Text style={s.placeholder}>Digite o número</Text>
-          </View>
+          <TextInput
+            style={s.input}
+            value={matricula}
+            onChangeText={v => { setMatricula(v); setErro(null); }}
+            placeholder="Digite o número"
+            placeholderTextColor={colors.inkSoft}
+            keyboardType="numeric"
+            autoCapitalize="none"
+            returnKeyType="next"
+            onSubmitEditing={() => senhaRef.current?.focus()}
+            editable={!loading}
+          />
         </View>
 
         <View style={s.field}>
           <Text style={s.fieldLabel}>Sua senha</Text>
-          <View style={[s.input, s.inputFocus]}>
-            <Text style={s.inputValue}>••••••</Text>
-            <Text style={[s.placeholder, { marginLeft: 'auto' }]}>👁 mostrar</Text>
+          <View style={[s.input, s.inputRow, !!erro && s.inputErro]}>
+            <TextInput
+              ref={senhaRef}
+              style={s.inputInner}
+              value={senha}
+              onChangeText={v => { setSenha(v); setErro(null); }}
+              placeholder="Digite sua senha"
+              placeholderTextColor={colors.inkSoft}
+              secureTextEntry={!mostrarSenha}
+              returnKeyType="done"
+              onSubmitEditing={handleLogin}
+              editable={!loading}
+            />
+            <TouchableOpacity onPress={() => setMostrarSenha(v => !v)} hitSlop={8}>
+              <Text style={s.toggleSenha}>{mostrarSenha ? 'ocultar' : 'mostrar'}</Text>
+            </TouchableOpacity>
           </View>
         </View>
 
-        <View style={s.rowBetween}>
-          <Text style={s.muted}>☐ Continuar conectado</Text>
-          <Text style={[s.muted, { textDecorationLine: 'underline' }]}>Esqueci a senha</Text>
-        </View>
+        {erro && (
+          <View style={s.erroBox}>
+            <Text style={s.erroText}>{erro}</Text>
+          </View>
+        )}
 
-        <Btn variant="primary" style={{ marginTop: 10 }} onPress={() => router.replace('/(tabs)')}>
-          Entrar
-        </Btn>
+        <TouchableOpacity
+          style={[s.btnPrimary, loading && s.btnDisabled]}
+          onPress={handleLogin}
+          activeOpacity={0.8}
+          disabled={loading}
+        >
+          {loading
+            ? <ActivityIndicator color="#0e1f14" size="small" />
+            : <Text style={s.btnPrimaryText}>Entrar</Text>
+          }
+        </TouchableOpacity>
 
         <Text style={[s.muted, { textAlign: 'center', marginTop: 'auto', paddingTop: 24 }]}>
           Prefeitura · Meio Ambiente
@@ -72,9 +131,7 @@ const s = StyleSheet.create({
     color: colors.ink3,
     marginTop: 8,
   },
-  field: {
-    gap: 4,
-  },
+  field: { gap: 4 },
   fieldLabel: {
     fontSize: 13,
     fontWeight: '600',
@@ -88,30 +145,55 @@ const s = StyleSheet.create({
     paddingHorizontal: 14,
     backgroundColor: colors.paper,
     minHeight: 50,
+    fontSize: 16,
+    color: colors.ink,
+  },
+  inputRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingVertical: 0,
   },
-  inputFocus: {
-    borderWidth: 2.5,
-    shadowColor: colors.accent,
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 0 },
+  inputErro: {
+    borderColor: colors.warn,
   },
-  inputValue: {
+  inputInner: {
+    flex: 1,
     fontSize: 16,
-    fontWeight: '500',
-    color: colors.ink2,
+    color: colors.ink,
+    paddingVertical: 14,
   },
-  placeholder: {
-    fontSize: 16,
-    color: colors.inkSoft,
+  toggleSenha: {
+    fontSize: 13,
+    color: colors.ink3,
+    paddingLeft: 8,
   },
-  rowBetween: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+  erroBox: {
+    backgroundColor: colors.warnSoft,
+    borderRadius: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
     marginTop: -4,
+  },
+  erroText: {
+    fontSize: 13,
+    color: colors.warn,
+    fontWeight: '600',
+  },
+  btnPrimary: {
+    backgroundColor: colors.accent,
+    borderRadius: 10,
+    minHeight: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  btnDisabled: {
+    opacity: 0.6,
+  },
+  btnPrimaryText: {
+    fontWeight: '700',
+    fontSize: 17,
+    color: '#0e1f14',
   },
   muted: {
     fontSize: 13,
