@@ -51,6 +51,12 @@ const SCHEMA = `
     raio REAL NOT NULL,
     ultima_atualizacao TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS map_imoveis (
+    mapa_id INTEGER NOT NULL,
+    imovel_id TEXT NOT NULL,
+    PRIMARY KEY (mapa_id, imovel_id)
+  );
 `;
 
 export async function initDatabase(): Promise<void> {

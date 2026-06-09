@@ -1,10 +1,13 @@
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/constants/theme';
 import { AppBar } from '@/components/ui/AppBar';
 import { Card } from '@/components/ui/Card';
+import { Btn } from '@/components/ui/Btn';
 
 export default function HomeScreen() {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
 
   return (
@@ -33,6 +36,10 @@ export default function HomeScreen() {
           <Text style={s.lastAddress}>Rua das Flores, 168</Text>
           <Text style={s.lastMeta}>5,8 kg · há 24 min</Text>
         </Card>
+
+        <Btn variant="default" onPress={() => router.push('/mapas')}>
+          ⬇ Mapas baixados
+        </Btn>
       </ScrollView>
     </View>
   );

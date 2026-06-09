@@ -45,6 +45,7 @@ function AuthGuard() {
         <Stack.Screen name="coletar" />
         <Stack.Screen name="historico" />
         <Stack.Screen name="sincronizacao" />
+        <Stack.Screen name="mapas" />
       </Stack>
       <StatusBar style="dark" />
     </>

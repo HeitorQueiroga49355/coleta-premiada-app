@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '@/constants/theme';
 import { AppBar } from '@/components/ui/AppBar';
 import { ImovelService, ImovelProximo } from '@/services/ImovelService';
+import { useOfflineStatus } from '@/hooks/useOfflineStatus';
 
 const imovelService = new ImovelService();
 
@@ -22,6 +23,7 @@ export default function ColetarScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const mapRef = useRef<MapView>(null);
+  const { isOnline } = useOfflineStatus();
   const [userCoords, setUserCoords] = useState<{ latitude: number; longitude: number } | null>(null);
   const [imoveis, setImoveis] = useState<ImovelProximo[]>([]);
   const [loading, setLoading] = useState(false);
@@ -63,6 +65,12 @@ export default function ColetarScreen() {
   return (
     <View style={[s.screen, { paddingTop: insets.top }]}>
       <AppBar title="Coletar" sub="Casas próximas" />
+
+      {!isOnline && (
+        <View style={s.offlineBanner}>
+          <Text style={s.offlineText}>Modo offline — exibindo imóveis salvos localmente</Text>
+        </View>
+      )}
 
       <MapView
         ref={mapRef}
@@ -201,4 +209,17 @@ const s = StyleSheet.create({
   errorText: { fontSize: 14, color: '#c0392b', textAlign: 'center' },
   retryBtn: { paddingVertical: 8, paddingHorizontal: 16 },
   retryText: { fontSize: 14, fontWeight: '700', color: colors.accentInk },
+  offlineBanner: {
+    backgroundColor: colors.warnSoft,
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.warn,
+  },
+  offlineText: {
+    fontSize: 12,
+    color: colors.warn,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
 });
