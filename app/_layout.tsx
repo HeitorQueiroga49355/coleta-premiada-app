@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from '@/context/AuthContext';
 import { ServicesProvider } from '@/context/ServicesContext';
 import { colors } from '@/constants/theme';
 import { initDatabase } from '@/services/database/db';
+import { useAutoSync } from '@/hooks/useAutoSync';
 
 export const unstable_settings = {
   anchor: '(tabs)',
@@ -15,6 +16,7 @@ function AuthGuard() {
   const { token, isLoading } = useAuth();
   const segments = useSegments();
   const router = useRouter();
+  useAutoSync();
 
   useEffect(() => {
     if (isLoading) return;

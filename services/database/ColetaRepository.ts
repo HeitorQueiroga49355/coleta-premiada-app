@@ -8,6 +8,7 @@ export type ColetaOfflineRow = {
   peso_total_kg: number;
   data_hora: string;
   foto_url: string;
+  foto_base64: string;
   observacoes: string;
   status: ColetaOfflineStatus;
   tentativas: number;
@@ -18,6 +19,7 @@ export type ColetaOfflineRow = {
 type ColetaInput = Pick<ColetaOfflineRow, 'imovel_id' | 'peso_total_kg' | 'data_hora'> & {
   offline_id?: string;
   foto_url?: string;
+  foto_base64?: string;
   observacoes?: string;
 };
 
@@ -34,14 +36,15 @@ export const ColetaRepository = {
     const offline_id = data.offline_id ?? uuidV4();
     await db.runAsync(
       `INSERT OR IGNORE INTO coletas_offline
-         (offline_id, imovel_id, peso_total_kg, data_hora, foto_url, observacoes, criado_em)
-       VALUES (?,?,?,?,?,?,?)`,
+         (offline_id, imovel_id, peso_total_kg, data_hora, foto_url, foto_base64, observacoes, criado_em)
+       VALUES (?,?,?,?,?,?,?,?)`,
       [
         offline_id,
         data.imovel_id,
         data.peso_total_kg,
         data.data_hora,
         data.foto_url ?? '',
+        data.foto_base64 ?? '',
         data.observacoes ?? '',
         new Date().toISOString(),
       ],
@@ -98,5 +101,10 @@ export const ColetaRepository = {
       `UPDATE coletas_offline SET status = 'pendente', erro_ultima = '' WHERE offline_id = ?`,
       [offline_id],
     );
+  },
+
+  async deleteEnviadas(): Promise<void> {
+    const db = getDb();
+    await db.runAsync(`DELETE FROM coletas_offline WHERE status = 'enviada'`);
   },
 };

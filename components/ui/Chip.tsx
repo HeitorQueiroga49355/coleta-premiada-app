@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ViewStyle } from 'react-native';
+import { View, Text, StyleSheet, ViewStyle, TouchableOpacity } from 'react-native';
 import { colors } from '@/constants/theme';
 
 type ChipVariant = 'default' | 'on' | 'warn';
@@ -8,13 +8,28 @@ type ChipProps = {
   variant?: ChipVariant;
   dot?: boolean;
   style?: ViewStyle;
+  onPress?: () => void;
 };
 
-export function Chip({ children, variant = 'default', dot, style }: ChipProps) {
-  return (
-    <View style={[s.base, s[variant], style]}>
+export function Chip({ children, variant = 'default', dot, style, onPress }: ChipProps) {
+  const inner = (
+    <>
       {dot && <View style={[s.dot, variant === 'on' && s.dotOn]} />}
       <Text style={[s.text, variant === 'on' && s.textOn]}>{children}</Text>
+    </>
+  );
+
+  if (onPress) {
+    return (
+      <TouchableOpacity style={[s.base, s[variant], style]} onPress={onPress} activeOpacity={0.7}>
+        {inner}
+      </TouchableOpacity>
+    );
+  }
+
+  return (
+    <View style={[s.base, s[variant], style]}>
+      {inner}
     </View>
   );
 }

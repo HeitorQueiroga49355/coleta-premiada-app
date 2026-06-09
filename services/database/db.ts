@@ -56,4 +56,9 @@ const SCHEMA = `
 export async function initDatabase(): Promise<void> {
   const db = getDb();
   await db.execAsync(SCHEMA);
+  try {
+    await db.runAsync(`ALTER TABLE coletas_offline ADD COLUMN foto_base64 TEXT DEFAULT ''`);
+  } catch {
+    // column already exists
+  }
 }
