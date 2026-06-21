@@ -18,7 +18,7 @@ export default function QrCodeScreen() {
   function handleBarCode({ data }: { data: string }) {
     if (scanned) return;
     setScanned(true);
-    router.replace({ pathname: '/coletar/identificar', params: { tipo: 'qrcode', valor: data } });
+    router.replace({ pathname: '/coletar/identificar', params: { qrcode: data } });
   }
 
   if (!permission) return <View style={s.screen} />;

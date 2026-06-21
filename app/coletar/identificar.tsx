@@ -11,7 +11,7 @@ import { Card } from '@/components/ui/Card';
 import { Steps } from '@/components/ui/Steps';
 import { Btn } from '@/components/ui/Btn';
 import { Chip } from '@/components/ui/Chip';
-import { ImovelService, ImovelBuscarItem, ImovelDetail } from '@/services/ImovelService';
+import { ImovelService, ImovelDetail } from '@/services/ImovelService';
 
 type ChipMode = 'numero' | 'qrcode' | 'endereco';
 
@@ -19,15 +19,18 @@ type ImovelDisplay = {
   id: string;
   endereco: string;
   bairro: string;
+  complemento: string;
   morador: string;
+  telefone: string;
   elegivel: boolean;
+  motivo_inelegivel: string | null;
   ultimo_coleta: { data: string; peso_kg: number } | null;
+  total_coletas: number;
 };
 
 type Params = {
   imovel_id?: string;
-  tipo?: string;
-  valor?: string;
+  qrcode?: string;
 };
 
 const imovelService = new ImovelService();
@@ -41,36 +44,29 @@ function formatPeso(kg: number): string {
   return kg.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
-function fromBuscar(item: ImovelBuscarItem): ImovelDisplay {
-  return {
-    id: item.id,
-    endereco: item.endereco,
-    bairro: item.bairro,
-    morador: item.morador,
-    elegivel: item.elegivel,
-    ultimo_coleta: item.ultimo_coleta,
-  };
-}
-
 function fromDetail(item: ImovelDetail): ImovelDisplay {
   return {
     id: item.id,
     endereco: item.endereco,
     bairro: item.bairro,
+    complemento: item.complemento,
     morador: item.morador,
+    telefone: item.telefone,
     elegivel: item.elegivel,
+    motivo_inelegivel: item.motivo_inelegivel,
     ultimo_coleta: item.historico_coletas[0] ?? null,
+    total_coletas: item.total_coletas,
   };
 }
 
 export default function IdentificarScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { imovel_id, tipo, valor } = useLocalSearchParams<Params>();
+  const { imovel_id, qrcode } = useLocalSearchParams<Params>();
 
   const initialMode: ChipMode =
     imovel_id ? 'endereco' :
-    tipo === 'qrcode' ? 'qrcode' :
+    qrcode ? 'qrcode' :
     'numero';
 
   const [mode, setMode] = useState<ChipMode>(initialMode);
@@ -86,13 +82,13 @@ export default function IdentificarScreen() {
     autoFetched.current = true;
 
     if (imovel_id) {
-      fetch(() => imovelService.getById(imovel_id).then(fromDetail));
-    } else if (tipo === 'qrcode' && valor) {
-      fetch(() => imovelService.buscarPorQrCode(valor).then(fromBuscar));
+      fetchImovel(() => imovelService.getById(imovel_id).then(fromDetail));
+    } else if (qrcode) {
+      fetchImovel(() => imovelService.getById(qrcode).then(fromDetail));
     }
   }, []);
 
-  async function fetch(fn: () => Promise<ImovelDisplay>) {
+  async function fetchImovel(fn: () => Promise<ImovelDisplay>) {
     setLoading(true);
     setError(null);
     setImovel(null);
@@ -123,7 +119,10 @@ export default function IdentificarScreen() {
   function handleBuscar() {
     const iptu = iptuInput.trim().replace(/\D/g, '');
     if (!iptu) return;
-    fetch(() => imovelService.buscarPorNumero(iptu).then(fromBuscar));
+    fetchImovel(async () => {
+      const found = await imovelService.buscarPorNumero(iptu);
+      return fromDetail(await imovelService.getById(found.id));
+    });
   }
 
   function handleConfirmar() {
@@ -198,12 +197,24 @@ export default function IdentificarScreen() {
             <Card variant="accent">
               <Text style={s.foundTitle}>Imóvel encontrado</Text>
               <Text style={s.address}>{imovel.endereco}</Text>
+              {!!imovel.complemento && (
+                <Text style={s.complement}>{imovel.complemento}</Text>
+              )}
               <Text style={s.neighborhood}>{imovel.bairro}</Text>
               <View style={s.divider} />
+
               <View style={s.rowBetween}>
                 <Text style={s.rowLabel}>Morador</Text>
                 <Text style={s.rowValue}>{imovel.morador || '—'}</Text>
               </View>
+
+              {!!imovel.telefone && (
+                <View style={s.rowBetween}>
+                  <Text style={s.rowLabel}>Telefone</Text>
+                  <Text style={s.rowValue}>{imovel.telefone}</Text>
+                </View>
+              )}
+
               <View style={s.rowBetween}>
                 <Text style={s.rowLabel}>Pode participar</Text>
                 {imovel.elegivel ? (
@@ -212,6 +223,11 @@ export default function IdentificarScreen() {
                   <Text style={[s.rowValue, { color: '#c0392b' }]}>✗ Não</Text>
                 )}
               </View>
+
+              {!imovel.elegivel && !!imovel.motivo_inelegivel && (
+                <Text style={s.motivoText}>{imovel.motivo_inelegivel}</Text>
+              )}
+
               <View style={s.rowBetween}>
                 <Text style={s.rowLabel}>Última coleta</Text>
                 <Text style={s.rowLabel}>
@@ -219,6 +235,11 @@ export default function IdentificarScreen() {
                     ? `${formatDate(imovel.ultimo_coleta.data)} · ${formatPeso(imovel.ultimo_coleta.peso_kg)} kg`
                     : 'Nenhuma'}
                 </Text>
+              </View>
+
+              <View style={s.rowBetween}>
+                <Text style={s.rowLabel}>Total de coletas</Text>
+                <Text style={s.rowLabel}>{imovel.total_coletas}</Text>
               </View>
             </Card>
 
@@ -271,11 +292,13 @@ const s = StyleSheet.create({
   searchBtnText: { fontSize: 14, fontWeight: '700', color: colors.paper },
   foundTitle: { fontSize: 13, fontWeight: '700', color: colors.accentInk },
   address: { fontWeight: '700', fontSize: 17, color: colors.ink, marginTop: 4 },
+  complement: { fontSize: 13, color: colors.ink3, marginTop: 1 },
   neighborhood: { fontSize: 13, color: colors.ink3, marginTop: 2 },
   divider: { height: 1, backgroundColor: colors.hair, marginVertical: 10 },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
   rowLabel: { fontSize: 13, color: colors.ink3 },
   rowValue: { fontSize: 13, fontWeight: '700', color: colors.ink },
+  motivoText: { fontSize: 12, color: '#c0392b', marginTop: 4, fontStyle: 'italic' },
   centerState: { alignItems: 'center', gap: 8, paddingVertical: 16 },
   stateText: { fontSize: 14, color: colors.ink3, textAlign: 'center' },
   errorText: { fontSize: 14, color: '#c0392b', textAlign: 'center' },
