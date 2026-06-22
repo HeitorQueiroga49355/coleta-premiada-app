@@ -2,6 +2,17 @@ import { getDb } from './db';
 
 export type ColetaOfflineStatus = 'pendente' | 'enviada' | 'erro';
 
+export type ColetaOfflineHistoricoItem = {
+  offline_id: string;
+  imovel_id: string;
+  imovel_iptu: string | null;
+  imovel_logradouro: string;
+  imovel_numero: string;
+  peso_total_kg: number;
+  data_hora: string;
+  status: ColetaOfflineStatus;
+};
+
 export type ColetaOfflineRow = {
   offline_id: string;
   imovel_id: string;
@@ -106,5 +117,35 @@ export const ColetaRepository = {
   async deleteEnviadas(): Promise<void> {
     const db = getDb();
     await db.runAsync(`DELETE FROM coletas_offline WHERE status = 'enviada'`);
+  },
+
+  async getHistoricoLocal(filtro: 'hoje' | 'ontem' | 'semana'): Promise<ColetaOfflineHistoricoItem[]> {
+    const db = getDb();
+    const hoje = new Date().toISOString().slice(0, 10);
+    const ontem = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    const semanaAtras = new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
+
+    const [dateFilter, dateParam] =
+      filtro === 'hoje'  ? [`substr(c.data_hora,1,10) = ?`, hoje] :
+      filtro === 'ontem' ? [`substr(c.data_hora,1,10) = ?`, ontem] :
+                           [`substr(c.data_hora,1,10) >= ?`, semanaAtras];
+
+    return db.getAllAsync<ColetaOfflineHistoricoItem>(
+      `SELECT
+         c.offline_id,
+         c.imovel_id,
+         c.peso_total_kg,
+         c.data_hora,
+         c.status,
+         COALESCE(i.logradouro, '') AS imovel_logradouro,
+         COALESCE(i.numero,    '') AS imovel_numero,
+         i.iptu                   AS imovel_iptu
+       FROM coletas_offline c
+       LEFT JOIN imoveis i ON c.imovel_id = i.id
+       WHERE c.status != 'enviada'
+         AND ${dateFilter}
+       ORDER BY c.data_hora DESC`,
+      [dateParam],
+    );
   },
 };
