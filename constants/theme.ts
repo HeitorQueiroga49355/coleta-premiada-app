@@ -8,6 +8,7 @@ export const colors = {
   accent: '#5c9a70',
   accentSoft: '#e0f2e8',
   accentInk: '#1e5534',
+  selectedNavOption: '#258347',
   warn: '#cc7a35',
   warnSoft: '#fbeadb',
   hair: 'rgba(26,26,26,0.35)',

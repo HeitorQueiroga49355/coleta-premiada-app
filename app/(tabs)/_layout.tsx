@@ -1,14 +1,12 @@
 import { Tabs } from 'expo-router';
 import { Text, View, StyleSheet } from 'react-native';
+import { Home, PlusCircle, ClipboardList, User } from 'lucide-react-native';
 import { colors } from '@/constants/theme';
 
-function TabIcon({ glyph, label, active }: { glyph: string; label: string; active: boolean }) {
+function TabIcon({ icon: Icon, label, active }: { icon: React.ComponentType<{ size: number; color: string; strokeWidth: number }>; label: string; active: boolean }) {
   return (
     <View style={s.item}>
-      <View style={[s.icon, active && s.iconActive]}>
-        <Text style={[s.glyph, active && s.glyphActive]}>{glyph}</Text>
-      </View>
-      <Text style={[s.label, active && s.labelActive]}>{label}</Text>
+        <Icon size={24} color={active ? colors.selectedNavOption : colors.ink3} strokeWidth={2} />
     </View>
   );
 }
@@ -36,25 +34,25 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon glyph="⌂" label="Início" active={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={Home} label="Início" active={focused} />,
         }}
       />
       <Tabs.Screen
         name="coletar"
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon glyph="+" label="Coletar" active={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={PlusCircle} label="Coletar" active={focused} />,
         }}
       />
       <Tabs.Screen
         name="historico"
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon glyph="≡" label="Histórico" active={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={ClipboardList} label="Histórico" active={focused} />,
         }}
       />
       <Tabs.Screen
         name="perfil"
         options={{
-          tabBarIcon: ({ focused }) => <TabIcon glyph="○" label="Perfil" active={focused} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={User} label="Perfil" active={focused} />,
         }}
       />
     </Tabs>
@@ -79,13 +77,6 @@ const s = StyleSheet.create({
   iconActive: {
     backgroundColor: colors.accentSoft,
     borderColor: colors.accentInk,
-  },
-  glyph: {
-    fontSize: 13,
-    color: colors.ink3,
-  },
-  glyphActive: {
-    color: colors.accentInk,
   },
   label: {
     fontSize: 11,
