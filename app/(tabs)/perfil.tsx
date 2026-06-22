@@ -7,12 +7,14 @@ import { Card } from '@/components/ui/Card';
 import { Btn } from '@/components/ui/Btn';
 import { useAuth } from '@/context/AuthContext';
 import { useOfflineStatus } from '@/hooks/useOfflineStatus';
+import { useHistorico } from '@/hooks/useHistorico';
 
 export default function PerfilScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { user, logout } = useAuth();
   const { isOnline, coletasPendentes, mapasCount, refresh } = useOfflineStatus();
+  const { resumo: resumoHoje, loading: loadingHoje } = useHistorico();
 
   const iniciais = user?.nome
     ? user.nome.split(' ').slice(0, 2).map(p => p[0]).join('').toUpperCase()
@@ -61,16 +63,19 @@ export default function PerfilScreen() {
           </Text>
         </View>
 
-        {/* Turno de hoje — ainda mockado */}
         <Card variant="soft">
           <Text style={s.sectionLabel}>Hoje</Text>
           <View style={s.kpiRow}>
             <View style={s.kpi}>
-              <Text style={s.kpiValue}>14</Text>
+              <Text style={s.kpiValue}>
+                {loadingHoje ? '—' : String(resumoHoje?.total_coletas ?? 0)}
+              </Text>
               <Text style={s.kpiLabel}>imóveis</Text>
             </View>
             <View style={s.kpi}>
-              <Text style={s.kpiValue}>87,4</Text>
+              <Text style={s.kpiValue}>
+                {loadingHoje ? '—' : (resumoHoje?.total_kg ?? 0).toFixed(1).replace('.', ',')}
+              </Text>
               <Text style={s.kpiLabel}>kg</Text>
             </View>
           </View>

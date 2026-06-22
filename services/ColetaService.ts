@@ -135,7 +135,7 @@ export class ColetaService extends ApiService {
     return res.data;
   }
 
-  async getHistorico(tipoPeriodo: HistoricoFiltro = 'hoje', page = 1, limit = 30): Promise<HistoricoResponse> {
+  async getHistorico(tipoPeriodo: HistoricoFiltro | 'mes' = 'hoje', page = 1, limit = 30): Promise<HistoricoResponse> {
     const res = await this.get<HistoricoResponse>('coletas/historico', {
       params: { tipo_periodo: tipoPeriodo, page, limit },
     });
