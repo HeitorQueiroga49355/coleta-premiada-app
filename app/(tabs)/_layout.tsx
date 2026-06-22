@@ -30,6 +30,10 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
+        name="explore"
+        options={{ href: null }}
+      />
+      <Tabs.Screen
         name="index"
         options={{
           tabBarIcon: ({ focused }) => <TabIcon glyph="⌂" label="Início" active={focused} />,
