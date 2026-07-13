@@ -4,7 +4,7 @@ import NetInfo from '@react-native-community/netinfo';
 import { ColetaRepository } from './database/ColetaRepository';
 
 // Em dispositivo físico substitua pelo IP da máquina: 'http://192.168.X.X:8002/api/'
-export const API_BASE_URL = 'http://192.168.0.14:8002/api/';
+export const API_BASE_URL = 'http://192.168.0.13:8002/api/';
 
 type ErrorResponseType = {
   error?: string;
