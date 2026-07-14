@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import * as FileSystem from 'expo-file-system/legacy';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -63,24 +64,34 @@ export default function ConfirmarScreen() {
         observacoes: String(observacoes),
       });
 
-      FotoStore.clear();
-
       // 2. Tenta enviar para a API imediatamente
       let sincronizado = false;
+      let tempUri: string | null = null;
       try {
-        await coletaService.criarColeta({
-          offline_id,
-          imovel_id: String(imovel_id),
-          peso_total_kg: pesoNum,
-          data_hora: dataHora,
-          foto_base64: fotoBase64 || undefined,
-          observacoes: String(observacoes),
-        });
+        const form = new FormData();
+        form.append('offline_id', offline_id);
+        form.append('imovel_id', String(imovel_id));
+        form.append('peso_total_kg', String(pesoNum));
+        form.append('data_hora', dataHora);
+        form.append('observacoes', String(observacoes));
+        if (fotoBase64) {
+          tempUri = `${FileSystem.cacheDirectory}foto_${offline_id}.jpg`;
+          await FileSystem.writeAsStringAsync(tempUri, fotoBase64, {
+            encoding: FileSystem.EncodingType.Base64,
+          });
+          form.append('foto', { uri: tempUri, name: 'foto.jpg', type: 'image/jpeg' } as any);
+        }
+        await coletaService.criarColeta(form);
         await ColetaRepository.markEnviada(offline_id);
         sincronizado = true;
-      } catch {
+      } catch (err){
+        console.log(err)
         // offline ou erro pontual — useAutoSync vai reenviar depois
+      } finally {
+        if (tempUri) await FileSystem.deleteAsync(tempUri, { idempotent: true });
       }
+
+      FotoStore.clear();
 
       router.replace({
         pathname: '/coletar/sucesso',

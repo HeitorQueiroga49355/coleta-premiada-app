@@ -63,7 +63,8 @@ export function useHomeDashboard() {
         setResumoMes(null);
         setUltimaColeta(rows.length > 0 ? mapOfflineToItem(rows[0]) : null);
       }
-    } catch {
+    } catch (err) {
+      console.log(err)
       setError('Não foi possível carregar os dados.');
     } finally {
       setLoading(false);

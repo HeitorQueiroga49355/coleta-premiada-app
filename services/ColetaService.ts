@@ -101,6 +101,7 @@ export type SincronizarPayloadItem = {
   peso_total_kg: number;
   data_hora: string;
   foto_url: string;
+  foto_base64?: string;
   observacoes: string;
 };
 
@@ -120,8 +121,11 @@ export class ColetaService extends ApiService {
     super('');
   }
 
-  async criarColeta(data: ColetaPayload): Promise<ColetaOutput> {
-    const res = await this.post<ColetaOutput>('coletas', data);
+  async criarColeta(data: ColetaPayload | FormData): Promise<ColetaOutput> {
+    const config = data instanceof FormData
+      ? { headers: { 'Content-Type': 'multipart/form-data' } }
+      : {};
+    const res = await this.post<ColetaOutput>('coletas', data, config);
     return res.data;
   }
 
