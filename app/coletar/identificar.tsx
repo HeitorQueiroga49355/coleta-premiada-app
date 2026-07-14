@@ -84,7 +84,10 @@ export default function IdentificarScreen() {
     if (imovel_id) {
       fetchImovel(() => imovelService.getById(imovel_id).then(fromDetail));
     } else if (qrcode) {
-      fetchImovel(() => imovelService.getById(qrcode).then(fromDetail));
+      fetchImovel(async () => {
+        const found = await imovelService.buscarPorQrCode(qrcode);
+        return fromDetail(await imovelService.getById(found.id));
+      });
     }
   }, []);
 
